@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IZIN KELUAR STAFF LAPAK99</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #ff6b6b 50%, #ffd93d 75%, #6bcb77 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header dengan warna hitam dan emas */
+        .header {
+            background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+            border-radius: 24px;
+            padding: 24px 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 215, 0, 0.2);
+            border: 1px solid #ffd700;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .logo-wrapper {
+            background: linear-gradient(145deg, #2d2d2d, #1a1a1a);
+            padding: 12px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid #ffd700;
+        }
+
+        .logo-wrapper img {
+            width: 64px;
+            height: 64px;
+            display: block;
+            filter: brightness(1.2);
+        }
+
+        .title-section h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .title-section .subtitle {
+            color: #ffd700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .subtitle span {
+            background: rgba(255, 215, 0, 0.15);
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: #ffd700;
+            font-weight: 500;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        /* Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .info-card {
+            background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+            border-radius: 18px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-card.cs {
+            border-color: #4169e1;
+            box-shadow: 0 0 15px rgba(65, 105, 225, 0.3);
+        }
+
+        .info-card.kasir {
+            border-color: #32cd32;
+            box-shadow: 0 0 15px rgba(50, 205, 50, 0.3);
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .info-icon.cs {
+            background: linear-gradient(145deg, #4169e1, #1e3a8a);
+            color: #ffffff;
+            border: 1px solid #60a5fa;
+        }
+
+        .info-icon.kasir {
+            background: linear-gradient(145deg, #32cd32, #166534);
+            color: #ffffff;
+            border: 1px solid #86efac;
+        }
+
+        .info-content h4 {
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+            opacity: 0.9;
+        }
+
+        .info-content p {
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .info-content p small {
+            color: #a0a0a0;
+            font-weight: 400;
+            font-size: 0.85rem;
+            margin-left: 8px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .stat-box {
+            background: linear-gradient(145deg, #1a1a1a, #262626);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid #ffd700;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), 0 0 0 2px #ffd700;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .stat-icon.blue { 
+            background: linear-gradient(145deg, #2563eb, #1e3a8a); 
+            color: #ffffff;
+            border: 1px solid #60a5fa;
+        }
+        .stat-icon.green { 
+            background: linear-gradient(145deg, #16a34a, #166534); 
+            color: #ffffff;
+            border: 1px solid #86efac;
+        }
+        .stat-icon.red { 
+            background: linear-gradient(145deg, #dc2626, #991b1b); 
+            color: #ffffff;
+            border: 1px solid #f87171;
+        }
+        .stat-icon.purple { 
+            background: linear-gradient(145deg, #7c3aed, #5b21b6); 
+            color: #ffffff;
+            border: 1px solid #c4b5fd;
+        }
+
+        .stat-content h5 {
+            color: #a0a0a0;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin-bottom: 4px;
+        }
+
+        .stat-content .number {
+            color: #ffd700;
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Form Section */
+        .form-section {
+            background: linear-gradient(145deg, #1a1a1a, #262626);
+            border-radius: 24px;
+            padding: 24px 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid #ffd700;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .badge {
+            background: linear-gradient(145deg, #2d2d2d, #1a1a1a);
+            color: #ffd700;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid #ffd700;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1.3fr 0.8fr;
+            gap: 16px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 24px;
+            border-radius: 18px;
+            border: 1px solid #404040;
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-field label {
+            color: #ffd700;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .input-field select {
+            padding: 14px 16px;
+            border: 2px solid #404040;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            background: #2d2d2d;
+            transition: all 0.2s;
+            color: #ffffff;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .input-field select:hover {
+            border-color: #ffd700;
+            background: #333333;
+        }
+
+        .input-field select:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.2);
+            outline: none;
+        }
+
+        .input-field select option {
+            background: #2d2d2d;
+            color: #ffffff;
+        }
+
+        /* Action Buttons */
+        .action-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-keluar {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(145deg, #dc2626, #991b1b);
+            color: white;
+            box-shadow: 0 8px 18px rgba(220, 38, 38, 0.3);
+            border: 1px solid #f87171;
+        }
+
+        .btn-keluar:hover:not(:disabled) {
+            background: linear-gradient(145deg, #b91c1c, #7f1d1d);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(220, 38, 38, 0.4);
+        }
+
+        .btn-keluar:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: linear-gradient(145deg, #666666, #4d4d4d);
+            border-color: #888888;
+            box-shadow: none;
+        }
+
+        .btn-masuk {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(145deg, #16a34a, #166534);
+            color: white;
+            box-shadow: 0 8px 18px rgba(22, 163, 74, 0.3);
+            border: 1px solid #86efac;
+        }
+
+        .btn-masuk:hover:not(:disabled) {
+            background: linear-gradient(145deg, #15803d, #14532d);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(22, 163, 74, 0.4);
+        }
+
+        .btn-masuk:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: linear-gradient(145deg, #666666, #4d4d4d);
+            border-color: #888888;
+            box-shadow: none;
+        }
+
+        /* Timer Section */
+        .timer-section {
+            background: linear-gradient(145deg, #1a1a1a, #262626);
+            border-radius: 24px;
+            padding: 24px 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid #ffd700;
+        }
+
+        .timer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .counter-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .counter-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #2d2d2d;
+            padding: 8px 16px;
+            border-radius: 40px;
+            border: 1px solid #404040;
+        }
+
+        .counter-label {
+            font-weight: 500;
+            color: #a0a0a0;
+        }
+
+        .counter-value {
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        .counter-value.cs {
+            background: linear-gradient(145deg, #2563eb, #1e3a8a);
+            color: white;
+            border: 1px solid #60a5fa;
+        }
+
+        .counter-value.kasir {
+            background: linear-gradient(145deg, #16a34a, #166534);
+            color: white;
+            border: 1px solid #86efac;
+        }
+
+        .timer-list {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 18px;
+            border: 1px solid #404040;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .timer-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid #404040;
+        }
+
+        .timer-item:last-child {
+            border-bottom: none;
+        }
+
+        .timer-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .timer-name {
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .timer-jabatan {
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .timer-jabatan.cs {
+            background: linear-gradient(145deg, #2563eb, #1e3a8a);
+            color: white;
+            border: 1px solid #60a5fa;
+        }
+
+        .timer-jabatan.kasir {
+            background: linear-gradient(145deg, #16a34a, #166534);
+            color: white;
+            border: 1px solid #86efac;
+        }
+
+        .timer-jabatan.kapten {
+            background: linear-gradient(145deg, #7c3aed, #5b21b6);
+            color: white;
+            border: 1px solid #c4b5fd;
+        }
+
+        .timer-end {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        .timer-count {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #ffd700;
+        }
+
+        .timer-count.warning {
+            color: #f97316;
+        }
+
+        .timer-count.overdue {
+            color: #dc2626;
+            font-weight: 800;
+        }
+
+        .overdue-label {
+            background: linear-gradient(145deg, #dc2626, #991b1b);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 8px;
+            border: 1px solid #f87171;
+        }
+
+        .empty-timer {
+            padding: 40px;
+            text-align: center;
+            color: #a0a0a0;
+            font-weight: 500;
+        }
+
+        /* Table Section */
+        .table-section {
+            background: linear-gradient(145deg, #1a1a1a, #262626);
+            border-radius: 24px;
+            padding: 24px 32px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid #ffd700;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group input, .filter-group select {
+            padding: 10px 16px;
+            border: 2px solid #404040;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            background: #2d2d2d;
+            color: white;
+            min-width: 140px;
+        }
+
+        .filter-group input:focus, .filter-group select:focus {
+            border-color: #ffd700;
+            outline: none;
+        }
+
+        .btn-reset {
+            background: #2d2d2d;
+            border: 1px solid #404040;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #ffd700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-reset:hover {
+            background: #333333;
+            border-color: #ffd700;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 18px;
+            border: 1px solid #404040;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        th {
+            background: #2d2d2d;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #ffd700;
+            border-bottom: 2px solid #404040;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #404040;
+            color: #ffffff;
+        }
+
+        tr:hover {
+            background: #333333;
+        }
+
+        .badge-tipe {
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .badge-keluar {
+            background: linear-gradient(145deg, #dc2626, #991b1b);
+            color: white;
+            border: 1px solid #f87171;
+        }
+
+        .badge-masuk {
+            background: linear-gradient(145deg, #16a34a, #166534);
+            color: white;
+            border: 1px solid #86efac;
+        }
+
+        .badge-status {
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-normal {
+            background: linear-gradient(145deg, #16a34a, #166534);
+            color: white;
+            border: 1px solid #86efac;
+        }
+
+        .badge-lewat {
+            background: linear-gradient(145deg, #dc2626, #991b1b);
+            color: white;
+            border: 1px solid #f87171;
+        }
+
+        .text-danger {
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        .alert {
+            padding: 16px 22px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: linear-gradient(145deg, #16a34a, #166534);
+            color: white;
+            border-left: 5px solid #86efac;
+            border: 1px solid #86efac;
+        }
+
+        .alert-warning {
+            background: linear-gradient(145deg, #dc2626, #991b1b);
+            color: white;
+            border-left: 5px solid #f87171;
+            border: 1px solid #f87171;
+        }
+
+        .alert-info {
+            background: linear-gradient(145deg, #2563eb, #1e3a8a);
+            color: white;
+            border-left: 5px solid #60a5fa;
+            border: 1px solid #60a5fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-top">
+                <div class="logo-wrapper">
+                    <img src="https://i.imgur.com/Oqbhrhr.png" alt="Logo LAPAK99" onerror="this.src='https://via.placeholder.com/64x64/ffd700/000000?text=L99'">
+                </div>
+                <div class="title-section">
+                    <h1>IZIN KELUAR STAFF LAPAK99</h1>
+                    <div class="subtitle">
+                        <span>🏢 Operational</span>
+                        <span>⏱️ 15 Menit</span>
+                        <span>📊 Real-time</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Cards -->
+            <div class="info-cards">
+                <div class="info-card cs">
+                    <div class="info-icon cs">CS</div>
+                    <div class="info-content">
+                        <h4>CS</h4>
+                        <p>Maksimal 1 orang <small>keluar bersamaan</small></p>
+                    </div>
+                </div>
+                <div class="info-card kasir">
+                    <div class="info-icon kasir">💰</div>
+                    <div class="info-content">
+                        <h4>KASIR</h4>
+                        <p>Maksimal 2 orang <small>keluar bersamaan</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-icon blue">📋</div>
+                    <div class="stat-content">
+                        <h5>SISA KUOTA</h5>
+                        <div class="number" id="sisaKuota">4</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon green">⏳</div>
+                    <div class="stat-content">
+                        <h5>SEDANG IZIN</h5>
+                        <div class="number" id="sedangIzin">0</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon red">⚠️</div>
+                    <div class="stat-content">
+                        <h5>IZIN LEWAT</h5>
+                        <div class="number" id="totalLewat">0</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon purple">📊</div>
+                    <div class="stat-content">
+                        <h5>TOTAL HARI INI</h5>
+                        <div class="number" id="totalHariIni">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FORM SECTION -->
+        <div class="form-section">
+            <div class="section-header">
+                <h2>➕ Form Izin Keluar/Masuk</h2>
+                <span class="badge" id="kuotaDisplay">Sisa Kuota: 4</span>
+            </div>
+            <div id="alertContainer"></div>
+            <div class="form-grid">
+                <div class="input-field">
+                    <label>👤 Nama Karyawan</label>
+                    <select id="namaSelect" onchange="cekStatusKaryawan()">
+                        <option value="">-- Pilih Nama --</option>
+                    </select>
+                </div>
+                <div class="input-field">
+                    <label>💼 Jabatan</label>
+                    <select id="jabatanSelect" onchange="cekStatusKaryawan()">
+                        <option value="">-- Pilih Jabatan --</option>
+                        <option value="CS">CS</option>
+                        <option value="KAPTEN">KAPTEN</option>
+                        <option value="KASIR">KASIR</option>
+                    </select>
+                </div>
+                <div class="input-field">
+                    <label>🔧 Jobdesk</label>
+                    <select id="jobdeskSelect" onchange="cekStatusKaryawan()">
+                        <option value="">-- Pilih Jobdesk --</option>
+                    </select>
+                </div>
+                <div class="action-group">
+                    <button class="btn-keluar" id="btnKeluar" onclick="prosesKeluar()">🚪 KELUAR</button>
+                    <button class="btn-masuk" id="btnMasuk" onclick="prosesMasuk()">🚪 MASUK</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIMER SECTION -->
+        <div class="timer-section">
+            <div class="timer-header">
+                <h2>⏱️ Timer Aktif</h2>
+                <div class="counter-group">
+                    <div class="counter-item">
+                        <span class="counter-label">CS</span>
+                        <span class="counter-value cs" id="csCount">0/1</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-label">KASIR</span>
+                        <span class="counter-value kasir" id="kasirCount">0/2</span>
+                    </div>
+                </div>
+            </div>
+            <div id="timerList" class="timer-list">
+                <div class="empty-timer">✨ Tidak ada timer aktif</div>
+            </div>
+        </div>
+
+        <!-- TABLE SECTION -->
+        <div class="table-section">
+            <div class="table-header">
+                <h2>📋 Riwayat Izin Hari Ini</h2>
+                <div class="filter-group">
+                    <input type="text" id="searchInput" placeholder="Cari nama...">
+                    <select id="filterTipe">
+                        <option value="">Semua Tipe</option>
+                        <option value="keluar">KELUAR</option>
+                        <option value="masuk">MASUK</option>
+                    </select>
+                    <select id="filterStatus">
+                        <option value="">Semua Status</option>
+                        <option value="normal">Normal</option>
+                        <option value="lewat">Lewat</option>
+                    </select>
+                    <button class="btn-reset" onclick="resetFilter()">Reset Filter</button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Tipe</th>
+                            <th>Jabatan</th>
+                            <th>Jobdesk</th>
+                            <th>Waktu Mulai</th>
+                            <th>Waktu Selesai</th>
+                            <th>Durasi</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== DATA ==========
+        const KARYAWAN = [
+            'ESAFAT ALAN TELAUMBANU', 'ROY ANDREW NADEAK', 'EDWIN PRANATA',
+            'FALLEN HARDINANSAH TAJU', 'VERI SUSANTO', 'DIWAN HARRY CAHYA',
+            'KRISHNA', 'SAFNALI MUSTAQIM CHANIAGO', 'BILLY GUNAWAN',
+            'FIRMAN ARDYANSYAH', 'MILLIARTO VIKTOR', 'RAM KIRAN',
+            'DANDY MUANMAR', 'RUDI IRAWAN', 'YOLA MELISA', 'GILANG PRAMANA',
+            'ZULKIFLI EVANDA NASUTION', 'FAISAL IDUL ANWAR TELAUMBANUA',
+            'LAELA ANASILDA', 'ANDI', 'DESSYA SHAFIRA AL HAFNI', 'YUSUF',
+            'SURIYA PRAKAS', 'GILBERT', 'YODY SEBASTIAN', 'MUHAMMAD RAFI LUBIS',
+            'RIDHO SETIAWAN', 'RAMADHAN AULANA FEBRIANTO', 'MUHAMMAD RIKO',
+            'RAIHAN SAPUTRA', 'MUHAMMAD HAIKAL AULIA'
+        ];
+
+        const JOBDESK_LIST = [
+            'CS LINE',
+            'LC 1', 'LC 2', 'LC 3', 'LC 4', 'LC 5',
+            'LC 6', 'LC 7', 'LC 8', 'LC 9', 'LC 10',
+            'DEPO',
+            'WD',
+            'JAGA ANTIRAN / NAIK PENDINGAN',
+            'WARGA SCATTER',
+            'KAPTEN'
+        ];
+
+        let izinData = JSON.parse(localStorage.getItem('izinData')) || [];
+        let activeTimers = [];
+
+        // ========== INIT ==========
+        function init() {
+            populateNama();
+            populateJobdesk();
+            updateDashboard();
+            renderTable();
+            startTimer();
+            
+            document.getElementById('searchInput').addEventListener('keyup', renderTable);
+            document.getElementById('filterTipe').addEventListener('change', renderTable);
+            document.getElementById('filterStatus').addEventListener('change', renderTable);
+        }
+
+        function populateNama() {
+            const select = document.getElementById('namaSelect');
+            select.innerHTML = '<option value="">-- Pilih Nama --</option>';
+            KARYAWAN.sort().forEach(nama => {
+                select.innerHTML += `<option value="${nama}">${nama}</option>`;
+            });
+        }
+
+        function populateJobdesk() {
+            const select = document.getElementById('jobdeskSelect');
+            select.innerHTML = '<option value="">-- Pilih Jobdesk --</option>';
+            JOBDESK_LIST.forEach(jobdesk => {
+                select.innerHTML += `<option value="${jobdesk}">${jobdesk}</option>`;
+            });
+        }
+
+        // CEK STATUS KARYAWAN
+        function cekStatusKaryawan() {
+            const nama = document.getElementById('namaSelect').value;
+            const jabatan = document.getElementById('jabatanSelect').value;
+            const jobdesk = document.getElementById('jobdeskSelect').value;
+            
+            const btnKeluar = document.getElementById('btnKeluar');
+            const btnMasuk = document.getElementById('btnMasuk');
+            
+            // Jika ada yang belum dipilih, nonaktifkan kedua tombol
+            if (!nama || !jabatan || !jobdesk) {
+                btnKeluar.disabled = true;
+                btnMasuk.disabled = true;
+                return;
+            }
+
+            const today = new Date().toDateString();
+            
+            // Cek apakah sudah ada izin MASUK hari ini
+            const sudahMasuk = izinData.some(i => 
+                i.nama === nama && 
+                i.tipe === 'masuk' && 
+                new Date(i.waktuMulai).toDateString() === today
+            );
+
+            // Cek apakah sedang dalam status KELUAR (belum masuk)
+            const sedangKeluar = activeTimers.some(t => t.nama === nama);
+
+            // Cek kuota keluar hari ini
+            const kuotaTerpakai = izinData.filter(i => 
+                i.nama === nama && 
+                i.tipe === 'keluar' && 
+                new Date(i.waktuMulai).toDateString() === today
+            ).length;
+
+            // LOGIKA: Jika sudah masuk, hanya tombol MASUK yang aktif
+            if (sudahMasuk) {
+                // SUDAH MASUK → Hanya MASUK yang aktif
+                btnKeluar.disabled = true;
+                btnMasuk.disabled = false;
+                showAlert(`ℹ️ ${nama} sudah MASUK hari ini. Silakan klik MASUK jika ingin masuk kembali.`, 'info');
+            } 
+            else if (sedangKeluar) {
+                // SEDANG KELUAR → Hanya MASUK yang aktif
+                btnKeluar.disabled = true;
+                btnMasuk.disabled = false;
+            } 
+            else {
+                // BELUM PERNAH KELUAR atau sudah selesai → Bisa KELUAR (jika kuota masih ada)
+                if (kuotaTerpakai >= 4) {
+                    btnKeluar.disabled = true;
+                    btnMasuk.disabled = true;
+                    showAlert(`⚠️ Kuota ${nama} sudah habis (4x)!`, 'warning');
+                } else {
+                    btnKeluar.disabled = false;
+                    btnMasuk.disabled = true;
+                }
+            }
+        }
+
+        // Cek aturan khusus
+        function cekAturanKhusus(jabatan) {
+            const csKeluar = activeTimers.filter(t => t.jabatan === 'CS').length;
+            const kasirKeluar = activeTimers.filter(t => t.jabatan === 'KASIR').length;
+
+            if (jabatan === 'CS' && csKeluar >= 1) {
+                return { boleh: false, pesan: '❌ CS hanya boleh 1 orang keluar dalam satu waktu!' };
+            }
+
+            if (jabatan === 'KASIR' && kasirKeluar >= 2) {
+                return { boleh: false, pesan: '❌ KASIR hanya boleh 2 orang keluar dalam satu waktu!' };
+            }
+
+            return { boleh: true };
+        }
+
+        // ========== PROSES KELUAR ==========
+        function prosesKeluar() {
+            const nama = document.getElementById('namaSelect').value;
+            const jabatan = document.getElementById('jabatanSelect').value;
+            const jobdesk = document.getElementById('jobdeskSelect').value;
+
+            if (!nama || !jabatan || !jobdesk) {
+                showAlert('❌ Pilih Nama, Jabatan, dan Jobdesk terlebih dahulu!', 'warning');
+                return;
+            }
+
+            const aturan = cekAturanKhusus(jabatan);
+            if (!aturan.boleh) {
+                showAlert(aturan.pesan, 'warning');
+                return;
+            }
+
+            const today = new Date().toDateString();
+            const izinHariIni = izinData.filter(i => i.nama === nama && new Date(i.waktuMulai).toDateString() === today);
+            const keluarHariIni = izinHariIni.filter(i => i.tipe === 'keluar').length;
+
+            if (keluarHariIni >= 4) {
+                showAlert(`❌ Kuota keluar ${nama} hari ini sudah habis (maksimal 4x)!`, 'warning');
+                return;
+            }
+
+            const now = new Date();
+            const targetKembali = new Date(now.getTime() + 15 * 60000);
+            
+            const newIzin = {
+                id: Date.now(),
+                nama, 
+                jabatan, 
+                jobdesk,
+                tipe: 'keluar',
+                waktuMulai: now.toISOString(),
+                waktuSelesai: null,
+                durasi: 0,
+                status: 'normal'
+            };
+            
+            izinData.push(newIzin);
+            activeTimers.push({
+                id: newIzin.id,
+                nama, 
+                jabatan,
+                waktuMulai: now.toISOString(),
+                targetKembali: targetKembali.toISOString(),
+                sisa: 900
+            });
+            
+            localStorage.setItem('izinData', JSON.stringify(izinData));
+
+            document.getElementById('namaSelect').value = '';
+            document.getElementById('jabatanSelect').value = '';
+            document.getElementById('jobdeskSelect').value = '';
+            document.getElementById('btnKeluar').disabled = true;
+            document.getElementById('btnMasuk').disabled = true;
+
+            updateDashboard();
+            renderTable();
+            renderTimerList();
+            showAlert(`✅ ${nama} KELUAR. Harap kembali sebelum ${targetKembali.toLocaleTimeString()}`, 'success');
+        }
+
+        // ========== PROSES MASUK ==========
+        function prosesMasuk() {
+            const nama = document.getElementById('namaSelect').value;
+            const jabatan = document.getElementById('jabatanSelect').value;
+            const jobdesk = document.getElementById('jobdeskSelect').value;
+
+            if (!nama || !jabatan || !jobdesk) {
+                showAlert('❌ Pilih Nama, Jabatan, dan Jobdesk terlebih dahulu!', 'warning');
+                return;
+            }
+
+            const today = new Date().toDateString();
+            
+            // Cari izin keluar terakhir yang BELUM masuk
+            const izinKeluar = izinData
+                .filter(i => i.nama === nama && 
+                          i.tipe === 'keluar' && 
+                          i.waktuSelesai === null &&
+                          new Date(i.waktuMulai).toDateString() === today)
+                .sort((a, b) => new Date(b.waktuMulai) - new Date(a.waktuMulai))[0];
+
+            if (!izinKeluar) {
+                showAlert(`❌ ${nama} tidak memiliki izin keluar yang aktif!`, 'warning');
+                return;
+            }
+
+            const now = new Date();
+            const waktuMulai = new Date(izinKeluar.waktuMulai);
+            
+            // Hitung durasi dalam menit dengan 1 desimal
+            const durasiMs = now - waktuMulai;
+            const durasiMenit = Math.round(durasiMs / 60000 * 10) / 10;
+            
+            // Tentukan status berdasarkan durasi
+            const status = durasiMenit > 15 ? 'lewat' : 'normal';
+
+            // HAPUS izin keluar yang lama (karena sudah diganti dengan masuk)
+            izinData = izinData.filter(i => i.id !== izinKeluar.id);
+            
+            // Buat izin MASUK baru (menggantikan keluar)
+            const izinMasuk = {
+                id: Date.now(),
+                nama: izinKeluar.nama,
+                jabatan: izinKeluar.jabatan,
+                jobdesk: izinKeluar.jobdesk,
+                tipe: 'masuk',
+                waktuMulai: izinKeluar.waktuMulai, // Tetap pakai waktu keluar sebagai mulai
+                waktuSelesai: now.toISOString(),
+                durasi: durasiMenit,
+                status: status
+            };
+            
+            izinData.push(izinMasuk);
+            
+            // Hapus dari activeTimers
+            activeTimers = activeTimers.filter(t => t.id !== izinKeluar.id);
+            
+            localStorage.setItem('izinData', JSON.stringify(izinData));
+
+            document.getElementById('namaSelect').value = '';
+            document.getElementById('jabatanSelect').value = '';
+            document.getElementById('jobdeskSelect').value = '';
+            document.getElementById('btnKeluar').disabled = true;
+            document.getElementById('btnMasuk').disabled = true;
+
+            updateDashboard();
+            renderTable();
+            renderTimerList();
+            
+            if (status === 'lewat') {
+                const terlambat = (durasiMenit - 15).toFixed(1);
+                showAlert(`⚠️ ${nama} MASUK dengan KETERLAMBATAN ${terlambat} menit!`, 'warning');
+            } else {
+                showAlert(`✅ ${nama} MASUK tepat waktu. Durasi: ${durasiMenit} menit`, 'success');
+            }
+        }
+
+        // ========== TIMER ==========
+        function startTimer() {
+            setInterval(() => {
+                const now = new Date();
+                
+                // Update sisa waktu (bisa negatif jika terlambat)
+                activeTimers = activeTimers.map(t => {
+                    const target = new Date(t.targetKembali);
+                    const selisihMs = target - now;
+                    const selisihDetik = Math.floor(selisihMs / 1000);
+                    return { ...t, sisa: selisihDetik };
+                });
+                
+                renderTimerList();
+                renderTable();
+                updateDashboard();
+            }, 1000);
+        }
+
+        function renderTimerList() {
+            const container = document.getElementById('timerList');
+            
+            // Hitung yang sedang keluar
+            const csKeluar = activeTimers.filter(t => t.jabatan === 'CS').length;
+            const kasirKeluar = activeTimers.filter(t => t.jabatan === 'KASIR').length;
+            
+            document.getElementById('csCount').textContent = `${csKeluar}/1`;
+            document.getElementById('kasirCount').textContent = `${kasirKeluar}/2`;
+
+            if (activeTimers.length === 0) {
+                container.innerHTML = '<div class="empty-timer">✨ Tidak ada timer aktif</div>';
+                return;
+            }
+
+            container.innerHTML = activeTimers.map(t => {
+                const absSisa = Math.abs(t.sisa);
+                const menit = Math.floor(absSisa / 60);
+                const detik = absSisa % 60;
+                
+                let timeStr;
+                let statusClass = '';
+                let overdueLabel = '';
+                
+                if (t.sisa > 0) {
+                    timeStr = `${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
+                    statusClass = '';
+                } else if (t.sisa === 0) {
+                    timeStr = '00:00';
+                    statusClass = 'warning';
+                } else {
+                    timeStr = `-${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
+                    statusClass = 'overdue';
+                    const terlambatMenit = Math.floor(Math.abs(t.sisa) / 60);
+                    if (terlambatMenit > 0) {
+                        overdueLabel = `<span class="overdue-label">TERLAMBAT ${terlambatMenit} menit</span>`;
+                    }
+                }
+                
+                let jabatanClass = 'kapten';
+                if (t.jabatan === 'CS') jabatanClass = 'cs';
+                if (t.jabatan === 'KASIR') jabatanClass = 'kasir';
+                
+                return `
+                    <div class="timer-item">
+                        <div class="timer-info">
+                            <span class="timer-name">${t.nama}</span>
+                            <span class="timer-jabatan ${jabatanClass}">${t.jabatan}</span>
+                            <span class="timer-end">⏰ Kembali: ${new Date(t.targetKembali).toLocaleTimeString()}</span>
+                            ${overdueLabel}
+                        </div>
+                        <span class="timer-count ${statusClass}">${timeStr}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateDashboard() {
+            const today = new Date().toDateString();
+            const todayData = izinData.filter(i => new Date(i.waktuMulai).toDateString() === today);
+            
+            const sedangIzin = activeTimers.length;
+            const totalKeluar = todayData.filter(i => i.tipe === 'keluar' && i.waktuSelesai === null).length;
+            const sisaKuota = Math.max(0, 4 - totalKeluar);
+            const totalLewat = todayData.filter(i => i.status === 'lewat').length;
+            
+            document.getElementById('sisaKuota').textContent = sisaKuota;
+            document.getElementById('sedangIzin').textContent = sedangIzin;
+            document.getElementById('totalLewat').textContent = totalLewat;
+            document.getElementById('totalHariIni').textContent = todayData.length;
+            document.getElementById('kuotaDisplay').textContent = `Sisa Kuota: ${sisaKuota}`;
+        }
+
+        // ========== TABEL ==========
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const filterTipe = document.getElementById('filterTipe').value;
+            const filterStatus = document.getElementById('filterStatus').value;
+            
+            const today = new Date().toDateString();
+            let data = izinData
+                .filter(i => new Date(i.waktuMulai).toDateString() === today)
+                .sort((a, b) => new Date(b.waktuMulai) - new Date(a.waktuMulai));
+
+            if (search) data = data.filter(i => i.nama.toLowerCase().includes(search));
+            if (filterTipe) data = data.filter(i => i.tipe === filterTipe);
+            if (filterStatus) data = data.filter(i => i.status === filterStatus);
+
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:40px;">📭 Belum ada izin hari ini</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.map((item, idx) => {
+                const isTerlambat = item.status === 'lewat' && item.durasi > 15;
+                const durasiDisplay = item.durasi > 0 ? 
+                    `${item.durasi} menit${isTerlambat ? ' ⚠️' : ''}` : 
+                    '-';
+
+                const tipeDisplay = item.tipe === 'keluar' ? 'KELUAR' : 'MASUK';
+                const tipeClass = item.tipe === 'keluar' ? 'badge-keluar' : 'badge-masuk';
+
+                // Untuk KELUAR yang belum masuk, tampilkan timer
+                let timerDisplay = '-';
+                if (item.tipe === 'keluar' && item.waktuSelesai === null) {
+                    const timer = activeTimers.find(t => t.id === item.id);
+                    if (timer) {
+                        const absSisa = Math.abs(timer.sisa);
+                        const menit = Math.floor(absSisa / 60);
+                        const detik = absSisa % 60;
+                        if (timer.sisa > 0) {
+                            timerDisplay = `${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
+                        } else if (timer.sisa === 0) {
+                            timerDisplay = '00:00';
+                        } else {
+                            timerDisplay = `-${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
+                        }
+                    }
+                }
+
+                return `
+                    <tr>
+                        <td>${idx+1}</td>
+                        <td>${item.nama}</td>
+                        <td><span class="badge-tipe ${tipeClass}">${tipeDisplay}</span></td>
+                        <td>${item.jabatan}</td>
+                        <td>${item.jobdesk}</td>
+                        <td>${new Date(item.waktuMulai).toLocaleString('id-ID')}</td>
+                        <td>${item.waktuSelesai ? new Date(item.waktuSelesai).toLocaleString('id-ID') : (item.tipe === 'keluar' ? timerDisplay : '-')}</td>
+                        <td class="${item.durasi > 15 ? 'text-danger' : ''}">${durasiDisplay}</td>
+                        <td><span class="badge-status ${item.status === 'normal' ? 'badge-normal' : 'badge-lewat'}">${item.status === 'normal' ? '✓ NORMAL' : '⚠️ LEWAT'}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function resetFilter() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterTipe').value = '';
+            document.getElementById('filterStatus').value = '';
+            renderTable();
+        }
+
+        function showAlert(msg, type) {
+            const div = document.getElementById('alertContainer');
+            div.innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+            setTimeout(() => div.innerHTML = '', 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
