@@ -13,17 +13,24 @@
         }
 
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #ff6b6b 50%, #ffd93d 75%, #6bcb77 100%);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
+            background: url('https://i.ibb.co/3mbQBFzZ/image.png') no-repeat center center fixed;
+            background-size: cover;
             padding: 24px;
             min-height: 100vh;
+            position: relative;
         }
 
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        /* Efek overlay cerah */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: brightness(1.1) blur(3px);
+            z-index: -1;
         }
 
         .container {
@@ -33,36 +40,128 @@
             z-index: 1;
         }
 
-        /* Header dengan warna hitam dan emas */
+        /* Running Text / Marquee - Transparan */
+        .marquee-container {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 50px;
+            padding: 12px 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: marquee 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 30px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .marquee-item .warning-icon {
+            color: #ffd700;
+            font-size: 1.3rem;
+            animation: pulse 1s infinite;
+        }
+
+        .marquee-item .name {
+            color: #ffd700;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .marquee-item .text {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.2);
+            padding: 4px 12px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 107, 107, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .marquee-empty {
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            font-weight: 500;
+            padding: 4px 0;
+        }
+
+        /* Header - Transparan dengan Logo Jelas */
         .header {
-            background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+            background: rgba(20, 20, 20, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-radius: 24px;
             padding: 24px 32px;
             margin-bottom: 24px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 215, 0, 0.2);
-            border: 1px solid #ffd700;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.25);
         }
 
         .header-top {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 24px;
             margin-bottom: 24px;
         }
 
+        /* Logo LAPAK99 - Diperjelas */
         .logo-wrapper {
-            background: linear-gradient(145deg, #2d2d2d, #1a1a1a);
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             padding: 12px;
-            border-radius: 18px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-            border: 1px solid #ffd700;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3), 0 0 0 2px rgba(255, 215, 0, 0.5);
+            border: 2px solid #ffd700;
+            transition: all 0.3s ease;
+        }
+
+        .logo-wrapper:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 215, 0, 0.5), 0 0 0 3px #ffd700;
         }
 
         .logo-wrapper img {
-            width: 64px;
-            height: 64px;
+            width: 80px;
+            height: 80px;
             display: block;
-            filter: brightness(1.2);
+            filter: brightness(1.3) contrast(1.2) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .logo-wrapper img:hover {
+            filter: brightness(1.5) contrast(1.3) drop-shadow(0 6px 12px rgba(255, 215, 0, 0.6));
+        }
+
+        .title-section {
+            text-align: center;
         }
 
         .title-section h1 {
@@ -73,19 +172,21 @@
             -webkit-text-fill-color: transparent;
             margin-bottom: 4px;
             letter-spacing: -0.02em;
-            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
         }
 
         .title-section .subtitle {
-            color: #ffd700;
+            color: rgba(255, 215, 0, 0.9);
             font-size: 0.95rem;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
         }
 
         .subtitle span {
-            background: rgba(255, 215, 0, 0.15);
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
             padding: 4px 12px;
             border-radius: 30px;
             color: #ffd700;
@@ -93,7 +194,7 @@
             border: 1px solid rgba(255, 215, 0, 0.3);
         }
 
-        /* Info Cards */
+        /* Info Cards - Transparan */
         .info-cards {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -102,24 +203,27 @@
         }
 
         .info-card {
-            background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+            background: rgba(20, 20, 20, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-radius: 18px;
             padding: 16px 20px;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 16px;
             border: 1px solid;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
         }
 
         .info-card.cs {
-            border-color: #4169e1;
-            box-shadow: 0 0 15px rgba(65, 105, 225, 0.3);
+            border-color: rgba(65, 105, 225, 0.5);
+            box-shadow: 0 0 20px rgba(65, 105, 225, 0.2);
         }
 
         .info-card.kasir {
-            border-color: #32cd32;
-            box-shadow: 0 0 15px rgba(50, 205, 50, 0.3);
+            border-color: rgba(50, 205, 50, 0.5);
+            box-shadow: 0 0 20px rgba(50, 205, 50, 0.2);
         }
 
         .info-icon {
@@ -131,26 +235,30 @@
             justify-content: center;
             font-size: 1.3rem;
             font-weight: 700;
+            backdrop-filter: blur(8px);
         }
 
         .info-icon.cs {
-            background: linear-gradient(145deg, #4169e1, #1e3a8a);
+            background: rgba(65, 105, 225, 0.6);
             color: #ffffff;
-            border: 1px solid #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.5);
         }
 
         .info-icon.kasir {
-            background: linear-gradient(145deg, #32cd32, #166534);
+            background: rgba(50, 205, 50, 0.6);
             color: #ffffff;
-            border: 1px solid #86efac;
+            border: 1px solid rgba(134, 239, 172, 0.5);
+        }
+
+        .info-content {
+            text-align: center;
         }
 
         .info-content h4 {
-            color: #ffffff;
+            color: rgba(255, 255, 255, 0.9);
             font-size: 0.9rem;
             font-weight: 500;
             margin-bottom: 4px;
-            opacity: 0.9;
         }
 
         .info-content p {
@@ -160,13 +268,13 @@
         }
 
         .info-content p small {
-            color: #a0a0a0;
+            color: rgba(255, 255, 255, 0.7);
             font-weight: 400;
             font-size: 0.85rem;
             margin-left: 8px;
         }
 
-        /* Stats Grid */
+        /* Stats Grid - Transparan */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -175,20 +283,23 @@
         }
 
         .stat-box {
-            background: linear-gradient(145deg, #1a1a1a, #262626);
+            background: rgba(20, 20, 20, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-radius: 18px;
             padding: 18px;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 14px;
-            border: 1px solid #ffd700;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .stat-box:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), 0 0 0 2px #ffd700;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(255, 215, 0, 0.3);
         }
 
         .stat-icon {
@@ -199,31 +310,36 @@
             align-items: center;
             justify-content: center;
             font-size: 1.4rem;
+            backdrop-filter: blur(8px);
         }
 
         .stat-icon.blue { 
-            background: linear-gradient(145deg, #2563eb, #1e3a8a); 
+            background: rgba(37, 99, 235, 0.6); 
             color: #ffffff;
-            border: 1px solid #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.5);
         }
         .stat-icon.green { 
-            background: linear-gradient(145deg, #16a34a, #166534); 
+            background: rgba(22, 163, 74, 0.6); 
             color: #ffffff;
-            border: 1px solid #86efac;
+            border: 1px solid rgba(134, 239, 172, 0.5);
         }
         .stat-icon.red { 
-            background: linear-gradient(145deg, #dc2626, #991b1b); 
+            background: rgba(220, 38, 38, 0.6); 
             color: #ffffff;
-            border: 1px solid #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.5);
         }
         .stat-icon.purple { 
-            background: linear-gradient(145deg, #7c3aed, #5b21b6); 
+            background: rgba(124, 58, 237, 0.6); 
             color: #ffffff;
-            border: 1px solid #c4b5fd;
+            border: 1px solid rgba(196, 181, 253, 0.5);
+        }
+
+        .stat-content {
+            text-align: center;
         }
 
         .stat-content h5 {
-            color: #a0a0a0;
+            color: rgba(255, 255, 255, 0.8);
             font-size: 0.8rem;
             font-weight: 500;
             letter-spacing: 0.3px;
@@ -235,17 +351,84 @@
             font-size: 1.8rem;
             font-weight: 700;
             line-height: 1;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
 
-        /* Form Section */
-        .form-section {
-            background: linear-gradient(145deg, #1a1a1a, #262626);
+        /* Running text untuk staff telat */
+        .telat-container {
+            background: rgba(20, 20, 20, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-radius: 24px;
             padding: 24px 32px;
             margin-bottom: 24px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            border: 1px solid #ffd700;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+        }
+
+        .telat-title {
+            color: #ffd700;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .telat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .telat-item {
+            background: rgba(30, 30, 30, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 18px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 1px solid rgba(255, 107, 107, 0.5);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .telat-item .warning-icon {
+            color: #ffd700;
+            font-size: 1.2rem;
+            animation: pulse 1s infinite;
+        }
+
+        .telat-item .name {
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .telat-item .text {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.2);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 107, 107, 0.5);
+        }
+
+        /* Form Section - Transparan */
+        .form-section {
+            background: rgba(20, 20, 20, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 24px 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.25);
         }
 
         .section-header {
@@ -253,6 +436,7 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
+            text-align: center;
         }
 
         .section-header h2 {
@@ -261,18 +445,21 @@
             font-weight: 600;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
 
         .badge {
-            background: linear-gradient(145deg, #2d2d2d, #1a1a1a);
+            background: rgba(30, 30, 30, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             color: #ffd700;
             padding: 6px 16px;
             border-radius: 40px;
             font-weight: 600;
             font-size: 0.9rem;
-            border: 1px solid #ffd700;
+            border: 1px solid rgba(255, 215, 0, 0.3);
         }
 
         /* Form Grid */
@@ -280,15 +467,18 @@
             display: grid;
             grid-template-columns: 1.3fr 1fr 1.3fr 0.8fr;
             gap: 16px;
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             padding: 24px;
             border-radius: 18px;
-            border: 1px solid #404040;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .input-field {
             display: flex;
             flex-direction: column;
+            text-align: center;
         }
 
         .input-field label {
@@ -297,28 +487,33 @@
             font-size: 0.85rem;
             margin-bottom: 6px;
             letter-spacing: 0.3px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            text-align: center;
         }
 
         .input-field select {
             padding: 14px 16px;
-            border: 2px solid #404040;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 14px;
             font-size: 0.95rem;
-            background: #2d2d2d;
+            background: rgba(30, 30, 30, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             transition: all 0.2s;
             color: #ffffff;
             font-weight: 500;
             cursor: pointer;
+            text-align: center;
         }
 
         .input-field select:hover {
-            border-color: #ffd700;
-            background: #333333;
+            border-color: rgba(255, 215, 0, 0.5);
+            background: rgba(40, 40, 40, 0.6);
         }
 
         .input-field select:focus {
             border-color: #ffd700;
-            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.2);
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.1);
             outline: none;
         }
 
@@ -332,6 +527,7 @@
             display: flex;
             gap: 12px;
             align-items: center;
+            justify-content: center;
         }
 
         .btn-keluar {
@@ -348,23 +544,24 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            background: linear-gradient(145deg, #dc2626, #991b1b);
+            background: rgba(220, 38, 38, 0.7);
+            backdrop-filter: blur(8px);
             color: white;
-            box-shadow: 0 8px 18px rgba(220, 38, 38, 0.3);
-            border: 1px solid #f87171;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(248, 113, 113, 0.5);
         }
 
         .btn-keluar:hover:not(:disabled) {
-            background: linear-gradient(145deg, #b91c1c, #7f1d1d);
+            background: rgba(185, 28, 28, 0.8);
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(220, 38, 38, 0.4);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
         }
 
         .btn-keluar:disabled {
-            opacity: 0.5;
+            opacity: 0.4;
             cursor: not-allowed;
-            background: linear-gradient(145deg, #666666, #4d4d4d);
-            border-color: #888888;
+            background: rgba(100, 100, 100, 0.3);
+            border-color: rgba(255, 255, 255, 0.1);
             box-shadow: none;
         }
 
@@ -382,34 +579,37 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            background: linear-gradient(145deg, #16a34a, #166534);
+            background: rgba(22, 163, 74, 0.7);
+            backdrop-filter: blur(8px);
             color: white;
-            box-shadow: 0 8px 18px rgba(22, 163, 74, 0.3);
-            border: 1px solid #86efac;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(134, 239, 172, 0.5);
         }
 
         .btn-masuk:hover:not(:disabled) {
-            background: linear-gradient(145deg, #15803d, #14532d);
+            background: rgba(21, 128, 61, 0.8);
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(22, 163, 74, 0.4);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
         }
 
         .btn-masuk:disabled {
-            opacity: 0.5;
+            opacity: 0.4;
             cursor: not-allowed;
-            background: linear-gradient(145deg, #666666, #4d4d4d);
-            border-color: #888888;
+            background: rgba(100, 100, 100, 0.3);
+            border-color: rgba(255, 255, 255, 0.1);
             box-shadow: none;
         }
 
-        /* Timer Section */
+        /* Timer Section - Transparan */
         .timer-section {
-            background: linear-gradient(145deg, #1a1a1a, #262626);
+            background: rgba(20, 20, 20, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-radius: 24px;
             padding: 24px 32px;
             margin-bottom: 24px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            border: 1px solid #ffd700;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.25);
         }
 
         .timer-header {
@@ -419,26 +619,40 @@
             margin-bottom: 20px;
             flex-wrap: wrap;
             gap: 16px;
+            text-align: center;
+        }
+
+        .timer-header h2 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
         .counter-group {
             display: flex;
             gap: 20px;
+            justify-content: center;
         }
 
         .counter-item {
             display: flex;
             align-items: center;
             gap: 8px;
-            background: #2d2d2d;
+            background: rgba(30, 30, 30, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             padding: 8px 16px;
             border-radius: 40px;
-            border: 1px solid #404040;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .counter-label {
             font-weight: 500;
-            color: #a0a0a0;
+            color: rgba(255, 255, 255, 0.8);
         }
 
         .counter-value {
@@ -449,21 +663,23 @@
         }
 
         .counter-value.cs {
-            background: linear-gradient(145deg, #2563eb, #1e3a8a);
+            background: rgba(37, 99, 235, 0.6);
             color: white;
-            border: 1px solid #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.5);
         }
 
         .counter-value.kasir {
-            background: linear-gradient(145deg, #16a34a, #166534);
+            background: rgba(22, 163, 74, 0.6);
             color: white;
-            border: 1px solid #86efac;
+            border: 1px solid rgba(134, 239, 172, 0.5);
         }
 
         .timer-list {
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border-radius: 18px;
-            border: 1px solid #404040;
+            border: 1px solid rgba(255, 255, 255, 0.1);
             max-height: 220px;
             overflow-y: auto;
         }
@@ -473,7 +689,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 16px 20px;
-            border-bottom: 1px solid #404040;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .timer-item:last-child {
@@ -497,28 +713,29 @@
             border-radius: 30px;
             font-size: 0.8rem;
             font-weight: 600;
+            backdrop-filter: blur(4px);
         }
 
         .timer-jabatan.cs {
-            background: linear-gradient(145deg, #2563eb, #1e3a8a);
+            background: rgba(37, 99, 235, 0.6);
             color: white;
-            border: 1px solid #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.5);
         }
 
         .timer-jabatan.kasir {
-            background: linear-gradient(145deg, #16a34a, #166534);
+            background: rgba(22, 163, 74, 0.6);
             color: white;
-            border: 1px solid #86efac;
+            border: 1px solid rgba(134, 239, 172, 0.5);
         }
 
         .timer-jabatan.kapten {
-            background: linear-gradient(145deg, #7c3aed, #5b21b6);
+            background: rgba(124, 58, 237, 0.6);
             color: white;
-            border: 1px solid #c4b5fd;
+            border: 1px solid rgba(196, 181, 253, 0.5);
         }
 
         .timer-end {
-            color: #a0a0a0;
+            color: rgba(255, 255, 255, 0.7);
             font-size: 0.9rem;
         }
 
@@ -538,55 +755,71 @@
         }
 
         .overdue-label {
-            background: linear-gradient(145deg, #dc2626, #991b1b);
+            background: rgba(220, 38, 38, 0.7);
+            backdrop-filter: blur(4px);
             color: white;
             padding: 2px 8px;
             border-radius: 30px;
             font-size: 0.7rem;
             font-weight: 600;
             margin-left: 8px;
-            border: 1px solid #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.5);
         }
 
         .empty-timer {
             padding: 40px;
             text-align: center;
-            color: #a0a0a0;
+            color: rgba(255, 255, 255, 0.6);
             font-weight: 500;
         }
 
-        /* Table Section */
+        /* Table Section - Transparan */
         .table-section {
-            background: linear-gradient(145deg, #1a1a1a, #262626);
+            background: rgba(20, 20, 20, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-radius: 24px;
             padding: 24px 32px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            border: 1px solid #ffd700;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.25);
         }
 
         .table-header {
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
             margin-bottom: 24px;
-            flex-wrap: wrap;
             gap: 16px;
+        }
+
+        .table-header h2 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
 
         .filter-group {
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
+            justify-content: center;
         }
 
         .filter-group input, .filter-group select {
             padding: 10px 16px;
-            border: 2px solid #404040;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 40px;
             font-size: 0.9rem;
-            background: #2d2d2d;
+            background: rgba(30, 30, 30, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             color: white;
             min-width: 140px;
+            text-align: center;
         }
 
         .filter-group input:focus, .filter-group select:focus {
@@ -595,51 +828,58 @@
         }
 
         .btn-reset {
-            background: #2d2d2d;
-            border: 1px solid #404040;
+            background: rgba(30, 30, 30, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             padding: 10px 22px;
             border-radius: 40px;
             font-weight: 600;
             color: #ffd700;
             cursor: pointer;
             transition: all 0.2s;
+            text-align: center;
         }
 
         .btn-reset:hover {
-            background: #333333;
-            border-color: #ffd700;
+            background: rgba(40, 40, 40, 0.5);
+            border-color: rgba(255, 215, 0, 0.5);
         }
 
         .table-wrapper {
             overflow-x: auto;
             border-radius: 18px;
-            border: 1px solid #404040;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
             min-width: 1200px;
+            text-align: center;
         }
 
         th {
-            background: #2d2d2d;
+            background: rgba(30, 30, 30, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             padding: 16px;
-            text-align: left;
+            text-align: center;
             font-weight: 600;
             color: #ffd700;
-            border-bottom: 2px solid #404040;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             font-size: 0.9rem;
         }
 
         td {
             padding: 16px;
-            border-bottom: 1px solid #404040;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             color: #ffffff;
+            text-align: center;
         }
 
         tr:hover {
-            background: #333333;
+            background: rgba(255, 255, 255, 0.05);
         }
 
         .badge-tipe {
@@ -648,18 +888,19 @@
             font-weight: 600;
             font-size: 0.8rem;
             display: inline-block;
+            backdrop-filter: blur(4px);
         }
 
         .badge-keluar {
-            background: linear-gradient(145deg, #dc2626, #991b1b);
+            background: rgba(220, 38, 38, 0.6);
             color: white;
-            border: 1px solid #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.5);
         }
 
         .badge-masuk {
-            background: linear-gradient(145deg, #16a34a, #166534);
+            background: rgba(22, 163, 74, 0.6);
             color: white;
-            border: 1px solid #86efac;
+            border: 1px solid rgba(134, 239, 172, 0.5);
         }
 
         .badge-status {
@@ -667,22 +908,23 @@
             border-radius: 30px;
             font-size: 0.8rem;
             font-weight: 600;
+            backdrop-filter: blur(4px);
         }
 
         .badge-normal {
-            background: linear-gradient(145deg, #16a34a, #166534);
+            background: rgba(22, 163, 74, 0.6);
             color: white;
-            border: 1px solid #86efac;
+            border: 1px solid rgba(134, 239, 172, 0.5);
         }
 
         .badge-lewat {
-            background: linear-gradient(145deg, #dc2626, #991b1b);
+            background: rgba(220, 38, 38, 0.6);
             color: white;
-            border: 1px solid #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.5);
         }
 
         .text-danger {
-            color: #dc2626;
+            color: #ff8a8a;
             font-weight: 700;
         }
 
@@ -691,37 +933,37 @@
             border-radius: 14px;
             margin-bottom: 20px;
             font-weight: 500;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
         }
 
         .alert-success {
-            background: linear-gradient(145deg, #16a34a, #166534);
+            background: rgba(22, 163, 74, 0.6);
             color: white;
-            border-left: 5px solid #86efac;
-            border: 1px solid #86efac;
+            border-left: 5px solid rgba(134, 239, 172, 0.8);
         }
 
         .alert-warning {
-            background: linear-gradient(145deg, #dc2626, #991b1b);
+            background: rgba(220, 38, 38, 0.6);
             color: white;
-            border-left: 5px solid #f87171;
-            border: 1px solid #f87171;
+            border-left: 5px solid rgba(248, 113, 113, 0.8);
         }
 
         .alert-info {
-            background: linear-gradient(145deg, #2563eb, #1e3a8a);
+            background: rgba(37, 99, 235, 0.6);
             color: white;
-            border-left: 5px solid #60a5fa;
-            border: 1px solid #60a5fa;
+            border-left: 5px solid rgba(96, 165, 250, 0.8);
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- HEADER -->
+        <!-- HEADER dengan Logo LAPAK99 yang Jelas -->
         <div class="header">
             <div class="header-top">
                 <div class="logo-wrapper">
-                    <img src="https://i.imgur.com/Oqbhrhr.png" alt="Logo LAPAK99" onerror="this.src='https://via.placeholder.com/64x64/ffd700/000000?text=L99'">
+                    <img src="https://i.imgur.com/Oqbhrhr.png" alt="Logo LAPAK99" onerror="this.src='https://via.placeholder.com/80x80/ffd700/000000?text=LAPAK99'">
                 </div>
                 <div class="title-section">
                     <h1>IZIN KELUAR STAFF LAPAK99</h1>
@@ -781,6 +1023,14 @@
                         <div class="number" id="totalHariIni">0</div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- RUNNING TEXT UNTUK STAFF TELAT -->
+        <div class="telat-container" id="telatContainer">
+            <div class="telat-title">⏰ Staff Telat Kutip Sampah</div>
+            <div id="telatGrid" class="telat-grid">
+                <!-- Akan diisi JavaScript -->
             </div>
         </div>
 
@@ -915,6 +1165,7 @@
             populateJobdesk();
             updateDashboard();
             renderTable();
+            renderTelatGrid();
             startTimer();
             
             document.getElementById('searchInput').addEventListener('keyup', renderTable);
@@ -938,7 +1189,6 @@
             });
         }
 
-        // CEK STATUS KARYAWAN
         function cekStatusKaryawan() {
             const nama = document.getElementById('namaSelect').value;
             const jabatan = document.getElementById('jabatanSelect').value;
@@ -947,7 +1197,6 @@
             const btnKeluar = document.getElementById('btnKeluar');
             const btnMasuk = document.getElementById('btnMasuk');
             
-            // Jika ada yang belum dipilih, nonaktifkan kedua tombol
             if (!nama || !jabatan || !jobdesk) {
                 btnKeluar.disabled = true;
                 btnMasuk.disabled = true;
@@ -955,38 +1204,18 @@
             }
 
             const today = new Date().toDateString();
-            
-            // Cek apakah sudah ada izin MASUK hari ini
-            const sudahMasuk = izinData.some(i => 
-                i.nama === nama && 
-                i.tipe === 'masuk' && 
-                new Date(i.waktuMulai).toDateString() === today
-            );
-
-            // Cek apakah sedang dalam status KELUAR (belum masuk)
+            const sudahMasuk = izinData.some(i => i.nama === nama && i.tipe === 'masuk' && new Date(i.waktuMulai).toDateString() === today);
             const sedangKeluar = activeTimers.some(t => t.nama === nama);
+            const kuotaTerpakai = izinData.filter(i => i.nama === nama && i.tipe === 'keluar' && new Date(i.waktuMulai).toDateString() === today).length;
 
-            // Cek kuota keluar hari ini
-            const kuotaTerpakai = izinData.filter(i => 
-                i.nama === nama && 
-                i.tipe === 'keluar' && 
-                new Date(i.waktuMulai).toDateString() === today
-            ).length;
-
-            // LOGIKA: Jika sudah masuk, hanya tombol MASUK yang aktif
             if (sudahMasuk) {
-                // SUDAH MASUK → Hanya MASUK yang aktif
                 btnKeluar.disabled = true;
                 btnMasuk.disabled = false;
                 showAlert(`ℹ️ ${nama} sudah MASUK hari ini. Silakan klik MASUK jika ingin masuk kembali.`, 'info');
-            } 
-            else if (sedangKeluar) {
-                // SEDANG KELUAR → Hanya MASUK yang aktif
+            } else if (sedangKeluar) {
                 btnKeluar.disabled = true;
                 btnMasuk.disabled = false;
-            } 
-            else {
-                // BELUM PERNAH KELUAR atau sudah selesai → Bisa KELUAR (jika kuota masih ada)
+            } else {
                 if (kuotaTerpakai >= 4) {
                     btnKeluar.disabled = true;
                     btnMasuk.disabled = true;
@@ -998,7 +1227,6 @@
             }
         }
 
-        // Cek aturan khusus
         function cekAturanKhusus(jabatan) {
             const csKeluar = activeTimers.filter(t => t.jabatan === 'CS').length;
             const kasirKeluar = activeTimers.filter(t => t.jabatan === 'KASIR').length;
@@ -1006,15 +1234,12 @@
             if (jabatan === 'CS' && csKeluar >= 1) {
                 return { boleh: false, pesan: '❌ CS hanya boleh 1 orang keluar dalam satu waktu!' };
             }
-
             if (jabatan === 'KASIR' && kasirKeluar >= 2) {
                 return { boleh: false, pesan: '❌ KASIR hanya boleh 2 orang keluar dalam satu waktu!' };
             }
-
             return { boleh: true };
         }
 
-        // ========== PROSES KELUAR ==========
         function prosesKeluar() {
             const nama = document.getElementById('namaSelect').value;
             const jabatan = document.getElementById('jabatanSelect').value;
@@ -1045,9 +1270,7 @@
             
             const newIzin = {
                 id: Date.now(),
-                nama, 
-                jabatan, 
-                jobdesk,
+                nama, jabatan, jobdesk,
                 tipe: 'keluar',
                 waktuMulai: now.toISOString(),
                 waktuSelesai: null,
@@ -1058,8 +1281,7 @@
             izinData.push(newIzin);
             activeTimers.push({
                 id: newIzin.id,
-                nama, 
-                jabatan,
+                nama, jabatan,
                 waktuMulai: now.toISOString(),
                 targetKembali: targetKembali.toISOString(),
                 sisa: 900
@@ -1076,10 +1298,10 @@
             updateDashboard();
             renderTable();
             renderTimerList();
+            renderTelatGrid();
             showAlert(`✅ ${nama} KELUAR. Harap kembali sebelum ${targetKembali.toLocaleTimeString()}`, 'success');
         }
 
-        // ========== PROSES MASUK ==========
         function prosesMasuk() {
             const nama = document.getElementById('namaSelect').value;
             const jabatan = document.getElementById('jabatanSelect').value;
@@ -1092,12 +1314,8 @@
 
             const today = new Date().toDateString();
             
-            // Cari izin keluar terakhir yang BELUM masuk
             const izinKeluar = izinData
-                .filter(i => i.nama === nama && 
-                          i.tipe === 'keluar' && 
-                          i.waktuSelesai === null &&
-                          new Date(i.waktuMulai).toDateString() === today)
+                .filter(i => i.nama === nama && i.tipe === 'keluar' && i.waktuSelesai === null && new Date(i.waktuMulai).toDateString() === today)
                 .sort((a, b) => new Date(b.waktuMulai) - new Date(a.waktuMulai))[0];
 
             if (!izinKeluar) {
@@ -1107,35 +1325,26 @@
 
             const now = new Date();
             const waktuMulai = new Date(izinKeluar.waktuMulai);
-            
-            // Hitung durasi dalam menit dengan 1 desimal
             const durasiMs = now - waktuMulai;
             const durasiMenit = Math.round(durasiMs / 60000 * 10) / 10;
-            
-            // Tentukan status berdasarkan durasi
             const status = durasiMenit > 15 ? 'lewat' : 'normal';
 
-            // HAPUS izin keluar yang lama (karena sudah diganti dengan masuk)
             izinData = izinData.filter(i => i.id !== izinKeluar.id);
             
-            // Buat izin MASUK baru (menggantikan keluar)
             const izinMasuk = {
                 id: Date.now(),
                 nama: izinKeluar.nama,
                 jabatan: izinKeluar.jabatan,
                 jobdesk: izinKeluar.jobdesk,
                 tipe: 'masuk',
-                waktuMulai: izinKeluar.waktuMulai, // Tetap pakai waktu keluar sebagai mulai
+                waktuMulai: izinKeluar.waktuMulai,
                 waktuSelesai: now.toISOString(),
                 durasi: durasiMenit,
                 status: status
             };
             
             izinData.push(izinMasuk);
-            
-            // Hapus dari activeTimers
             activeTimers = activeTimers.filter(t => t.id !== izinKeluar.id);
-            
             localStorage.setItem('izinData', JSON.stringify(izinData));
 
             document.getElementById('namaSelect').value = '';
@@ -1147,6 +1356,7 @@
             updateDashboard();
             renderTable();
             renderTimerList();
+            renderTelatGrid();
             
             if (status === 'lewat') {
                 const terlambat = (durasiMenit - 15).toFixed(1);
@@ -1156,19 +1366,34 @@
             }
         }
 
-        // ========== TIMER ==========
+        function renderTelatGrid() {
+            const container = document.getElementById('telatGrid');
+            const staffTelat = izinData.filter(i => i.tipe === 'masuk' && i.status === 'lewat');
+            
+            if (staffTelat.length === 0) {
+                container.innerHTML = '<div class="marquee-empty" style="grid-column:1/-1;">✨ Tidak ada staff yang telat</div>';
+                return;
+            }
+
+            container.innerHTML = staffTelat.map(item => `
+                <div class="telat-item">
+                    <span class="warning-icon">⚠️</span>
+                    <span class="name">${item.nama}</span>
+                    <span class="text">TELAT KUTIP SAMPAH</span>
+                    <span class="warning-icon">⚠️</span>
+                </div>
+            `).join('');
+        }
+
         function startTimer() {
             setInterval(() => {
                 const now = new Date();
-                
-                // Update sisa waktu (bisa negatif jika terlambat)
                 activeTimers = activeTimers.map(t => {
                     const target = new Date(t.targetKembali);
                     const selisihMs = target - now;
                     const selisihDetik = Math.floor(selisihMs / 1000);
                     return { ...t, sisa: selisihDetik };
                 });
-                
                 renderTimerList();
                 renderTable();
                 updateDashboard();
@@ -1177,8 +1402,6 @@
 
         function renderTimerList() {
             const container = document.getElementById('timerList');
-            
-            // Hitung yang sedang keluar
             const csKeluar = activeTimers.filter(t => t.jabatan === 'CS').length;
             const kasirKeluar = activeTimers.filter(t => t.jabatan === 'KASIR').length;
             
@@ -1195,10 +1418,7 @@
                 const menit = Math.floor(absSisa / 60);
                 const detik = absSisa % 60;
                 
-                let timeStr;
-                let statusClass = '';
-                let overdueLabel = '';
-                
+                let timeStr, statusClass, overdueLabel = '';
                 if (t.sisa > 0) {
                     timeStr = `${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
                     statusClass = '';
@@ -1235,7 +1455,6 @@
         function updateDashboard() {
             const today = new Date().toDateString();
             const todayData = izinData.filter(i => new Date(i.waktuMulai).toDateString() === today);
-            
             const sedangIzin = activeTimers.length;
             const totalKeluar = todayData.filter(i => i.tipe === 'keluar' && i.waktuSelesai === null).length;
             const sisaKuota = Math.max(0, 4 - totalKeluar);
@@ -1248,7 +1467,6 @@
             document.getElementById('kuotaDisplay').textContent = `Sisa Kuota: ${sisaKuota}`;
         }
 
-        // ========== TABEL ==========
         function renderTable() {
             const tbody = document.getElementById('tableBody');
             const search = document.getElementById('searchInput').value.toLowerCase();
@@ -1256,9 +1474,7 @@
             const filterStatus = document.getElementById('filterStatus').value;
             
             const today = new Date().toDateString();
-            let data = izinData
-                .filter(i => new Date(i.waktuMulai).toDateString() === today)
-                .sort((a, b) => new Date(b.waktuMulai) - new Date(a.waktuMulai));
+            let data = izinData.filter(i => new Date(i.waktuMulai).toDateString() === today).sort((a, b) => new Date(b.waktuMulai) - new Date(a.waktuMulai));
 
             if (search) data = data.filter(i => i.nama.toLowerCase().includes(search));
             if (filterTipe) data = data.filter(i => i.tipe === filterTipe);
@@ -1271,15 +1487,11 @@
 
             tbody.innerHTML = data.map((item, idx) => {
                 const isTerlambat = item.status === 'lewat' && item.durasi > 15;
-                const durasiDisplay = item.durasi > 0 ? 
-                    `${item.durasi} menit${isTerlambat ? ' ⚠️' : ''}` : 
-                    '-';
-
+                const durasiDisplay = item.durasi > 0 ? `${item.durasi} menit${isTerlambat ? ' ⚠️' : ''}` : '-';
                 const tipeDisplay = item.tipe === 'keluar' ? 'KELUAR' : 'MASUK';
                 const tipeClass = item.tipe === 'keluar' ? 'badge-keluar' : 'badge-masuk';
 
-                // Untuk KELUAR yang belum masuk, tampilkan timer
-                let timerDisplay = '-';
+                let waktuSelesaiDisplay = '-';
                 if (item.tipe === 'keluar' && item.waktuSelesai === null) {
                     const timer = activeTimers.find(t => t.id === item.id);
                     if (timer) {
@@ -1287,13 +1499,15 @@
                         const menit = Math.floor(absSisa / 60);
                         const detik = absSisa % 60;
                         if (timer.sisa > 0) {
-                            timerDisplay = `${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
+                            waktuSelesaiDisplay = `${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
                         } else if (timer.sisa === 0) {
-                            timerDisplay = '00:00';
+                            waktuSelesaiDisplay = '00:00';
                         } else {
-                            timerDisplay = `-${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
+                            waktuSelesaiDisplay = `-${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
                         }
                     }
+                } else if (item.waktuSelesai) {
+                    waktuSelesaiDisplay = new Date(item.waktuSelesai).toLocaleString('id-ID');
                 }
 
                 return `
@@ -1304,7 +1518,7 @@
                         <td>${item.jabatan}</td>
                         <td>${item.jobdesk}</td>
                         <td>${new Date(item.waktuMulai).toLocaleString('id-ID')}</td>
-                        <td>${item.waktuSelesai ? new Date(item.waktuSelesai).toLocaleString('id-ID') : (item.tipe === 'keluar' ? timerDisplay : '-')}</td>
+                        <td>${waktuSelesaiDisplay}</td>
                         <td class="${item.durasi > 15 ? 'text-danger' : ''}">${durasiDisplay}</td>
                         <td><span class="badge-status ${item.status === 'normal' ? 'badge-normal' : 'badge-lewat'}">${item.status === 'normal' ? '✓ NORMAL' : '⚠️ LEWAT'}</span></td>
                     </tr>
