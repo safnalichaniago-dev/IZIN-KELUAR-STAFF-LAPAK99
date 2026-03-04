@@ -13,14 +13,13 @@
         }
 
         body {
-            background: url('https://i.ibb.co/3mbQBFzZ/image.png') no-repeat center center fixed;
+            background: url('https://i.postimg.cc/Xv3czzgt/image.png') no-repeat center center fixed;
             background-size: cover;
             padding: 24px;
             min-height: 100vh;
             position: relative;
         }
 
-        /* Efek overlay cerah */
         body::before {
             content: '';
             position: fixed;
@@ -40,77 +39,7 @@
             z-index: 1;
         }
 
-        /* Running Text / Marquee - Transparan */
-        .marquee-container {
-            background: rgba(20, 20, 20, 0.4);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 50px;
-            padding: 12px 24px;
-            margin-bottom: 24px;
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            overflow: hidden;
-            position: relative;
-        }
-
-        .marquee-content {
-            display: flex;
-            animation: marquee 20s linear infinite;
-            white-space: nowrap;
-        }
-
-        .marquee-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 0 30px;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .marquee-item .warning-icon {
-            color: #ffd700;
-            font-size: 1.3rem;
-            animation: pulse 1s infinite;
-        }
-
-        .marquee-item .name {
-            color: #ffd700;
-            font-weight: 800;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .marquee-item .text {
-            color: #ff6b6b;
-            background: rgba(255, 107, 107, 0.2);
-            padding: 4px 12px;
-            border-radius: 30px;
-            border: 1px solid rgba(255, 107, 107, 0.5);
-            backdrop-filter: blur(4px);
-        }
-
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        .marquee-empty {
-            color: rgba(255, 255, 255, 0.7);
-            text-align: center;
-            font-weight: 500;
-            padding: 4px 0;
-        }
-
-        /* Header - Transparan dengan Logo Jelas */
+        /* Header Simple */
         .header {
             background: rgba(20, 20, 20, 0.35);
             backdrop-filter: blur(12px);
@@ -118,8 +47,7 @@
             border-radius: 24px;
             padding: 24px 32px;
             margin-bottom: 24px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 215, 0, 0.25);
+            border: 2px solid #ffd700;
         }
 
         .header-top {
@@ -130,34 +58,19 @@
             margin-bottom: 24px;
         }
 
-        /* Logo LAPAK99 - Diperjelas */
         .logo-wrapper {
-            background: linear-gradient(145deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));
+            background: rgba(30, 30, 30, 0.5);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             padding: 12px;
             border-radius: 20px;
-            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3), 0 0 0 2px rgba(255, 215, 0, 0.5);
             border: 2px solid #ffd700;
-            transition: all 0.3s ease;
-        }
-
-        .logo-wrapper:hover {
-            transform: scale(1.05);
-            box-shadow: 0 12px 30px rgba(255, 215, 0, 0.5), 0 0 0 3px #ffd700;
         }
 
         .logo-wrapper img {
             width: 80px;
             height: 80px;
             display: block;
-            filter: brightness(1.3) contrast(1.2) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
-            border-radius: 12px;
-            transition: all 0.3s ease;
-        }
-
-        .logo-wrapper img:hover {
-            filter: brightness(1.5) contrast(1.3) drop-shadow(0 6px 12px rgba(255, 215, 0, 0.6));
+            filter: brightness(1.2);
         }
 
         .title-section {
@@ -171,8 +84,6 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 4px;
-            letter-spacing: -0.02em;
-            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
         }
 
         .title-section .subtitle {
@@ -190,245 +101,160 @@
             padding: 4px 12px;
             border-radius: 30px;
             color: #ffd700;
-            font-weight: 500;
             border: 1px solid rgba(255, 215, 0, 0.3);
         }
 
-        /* Info Cards - Transparan */
-        .info-cards {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin-top: 16px;
-        }
-
-        .info-card {
-            background: rgba(20, 20, 20, 0.3);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 18px;
-            padding: 16px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            border: 1px solid;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-        }
-
-        .info-card.cs {
-            border-color: rgba(65, 105, 225, 0.5);
-            box-shadow: 0 0 20px rgba(65, 105, 225, 0.2);
-        }
-
-        .info-card.kasir {
-            border-color: rgba(50, 205, 50, 0.5);
-            box-shadow: 0 0 20px rgba(50, 205, 50, 0.2);
-        }
-
-        .info-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            font-weight: 700;
+        /* Alert untuk Batasan (hanya muncul jika dilanggar) */
+        .alert-batasan {
+            background: rgba(220, 38, 38, 0.8);
             backdrop-filter: blur(8px);
+            border-radius: 16px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 2px solid #ff6b6b;
+            animation: slideDown 0.3s ease;
         }
 
-        .info-icon.cs {
-            background: rgba(65, 105, 225, 0.6);
-            color: #ffffff;
-            border: 1px solid rgba(96, 165, 250, 0.5);
+        .alert-batasan.show {
+            display: flex;
         }
 
-        .info-icon.kasir {
-            background: rgba(50, 205, 50, 0.6);
-            color: #ffffff;
-            border: 1px solid rgba(134, 239, 172, 0.5);
-        }
-
-        .info-content {
-            text-align: center;
-        }
-
-        .info-content h4 {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-bottom: 4px;
-        }
-
-        .info-content p {
+        .alert-batasan .icon {
             color: #ffd700;
-            font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1.3rem;
         }
 
-        .info-content p small {
-            color: rgba(255, 255, 255, 0.7);
-            font-weight: 400;
-            font-size: 0.85rem;
-            margin-left: 8px;
+        .alert-batasan .text {
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
         }
 
-        /* Stats Grid - Transparan */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats Grid Simple */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 16px;
-            margin-top: 24px;
+            margin-top: 20px;
         }
 
         .stat-box {
             background: rgba(20, 20, 20, 0.3);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border-radius: 18px;
-            padding: 18px;
+            padding: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
+            gap: 12px;
             border: 1px solid rgba(255, 215, 0, 0.3);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .stat-box:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(255, 215, 0, 0.3);
         }
 
         .stat-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
-            backdrop-filter: blur(8px);
+            font-size: 1.2rem;
         }
 
-        .stat-icon.blue { 
-            background: rgba(37, 99, 235, 0.6); 
-            color: #ffffff;
-            border: 1px solid rgba(96, 165, 250, 0.5);
-        }
-        .stat-icon.green { 
-            background: rgba(22, 163, 74, 0.6); 
-            color: #ffffff;
-            border: 1px solid rgba(134, 239, 172, 0.5);
-        }
-        .stat-icon.red { 
-            background: rgba(220, 38, 38, 0.6); 
-            color: #ffffff;
-            border: 1px solid rgba(248, 113, 113, 0.5);
-        }
-        .stat-icon.purple { 
-            background: rgba(124, 58, 237, 0.6); 
-            color: #ffffff;
-            border: 1px solid rgba(196, 181, 253, 0.5);
-        }
+        .stat-icon.blue { background: rgba(37, 99, 235, 0.6); color: white; }
+        .stat-icon.green { background: rgba(22, 163, 74, 0.6); color: white; }
+        .stat-icon.red { background: rgba(220, 38, 38, 0.6); color: white; }
+        .stat-icon.purple { background: rgba(124, 58, 237, 0.6); color: white; }
 
         .stat-content {
             text-align: center;
         }
 
         .stat-content h5 {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.75rem;
             font-weight: 500;
-            letter-spacing: 0.3px;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .stat-content .number {
             color: #ffd700;
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             font-weight: 700;
             line-height: 1;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
 
         /* Running text untuk staff telat */
         .telat-container {
             background: rgba(20, 20, 20, 0.3);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border-radius: 24px;
-            padding: 24px 32px;
+            padding: 20px 24px;
             margin-bottom: 24px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-            border: 1px solid rgba(255, 215, 0, 0.25);
+            border: 2px solid #ffd700;
         }
 
         .telat-title {
             color: #ffd700;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 600;
             text-align: center;
-            margin-bottom: 20px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 16px;
         }
 
         .telat-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
             justify-content: center;
         }
 
         .telat-item {
-            background: rgba(30, 30, 30, 0.4);
+            background: rgba(220, 38, 38, 0.3);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-radius: 18px;
-            padding: 16px 20px;
+            border-radius: 40px;
+            padding: 10px 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            border: 1px solid rgba(255, 107, 107, 0.5);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        .telat-item .warning-icon {
-            color: #ffd700;
-            font-size: 1.2rem;
-            animation: pulse 1s infinite;
+            gap: 8px;
+            border: 1px solid #ff6b6b;
         }
 
         .telat-item .name {
             color: #ffd700;
-            font-weight: 700;
-            font-size: 1rem;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-weight: 600;
+            font-size: 0.95rem;
         }
 
         .telat-item .text {
             color: #ff6b6b;
-            background: rgba(255, 107, 107, 0.2);
-            padding: 4px 12px;
-            border-radius: 30px;
+            font-size: 0.85rem;
             font-weight: 600;
-            font-size: 0.9rem;
-            border: 1px solid rgba(255, 107, 107, 0.5);
         }
 
-        /* Form Section - Transparan */
+        /* Form Section Simple */
         .form-section {
             background: rgba(20, 20, 20, 0.3);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border-radius: 24px;
             padding: 24px 32px;
             margin-bottom: 24px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-            border: 1px solid rgba(255, 215, 0, 0.25);
+            border: 2px solid #ffd700;
         }
 
         .section-header {
@@ -436,251 +262,227 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
-            text-align: center;
         }
 
         .section-header h2 {
             color: #ffd700;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
 
         .badge {
             background: rgba(30, 30, 30, 0.5);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
             color: #ffd700;
             padding: 6px 16px;
             border-radius: 40px;
-            font-weight: 600;
             font-size: 0.9rem;
             border: 1px solid rgba(255, 215, 0, 0.3);
         }
 
-        /* Form Grid */
+        /* Form Pilih Staff Simple */
         .form-grid {
             display: grid;
-            grid-template-columns: 1.3fr 1fr 1.3fr 0.8fr;
+            grid-template-columns: 1.3fr 1fr 1.3fr;
             gap: 16px;
             background: rgba(0, 0, 0, 0.15);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            padding: 24px;
+            padding: 20px;
             border-radius: 18px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            margin-bottom: 20px;
         }
 
         .input-field {
             display: flex;
             flex-direction: column;
-            text-align: center;
         }
 
         .input-field label {
             color: #ffd700;
-            font-weight: 600;
-            font-size: 0.85rem;
-            margin-bottom: 6px;
-            letter-spacing: 0.3px;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 4px;
         }
 
         .input-field select {
-            padding: 14px 16px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 14px;
-            font-size: 0.95rem;
+            padding: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            font-size: 0.9rem;
             background: rgba(30, 30, 30, 0.5);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            transition: all 0.2s;
-            color: #ffffff;
-            font-weight: 500;
+            color: white;
             cursor: pointer;
-            text-align: center;
         }
 
         .input-field select:hover {
-            border-color: rgba(255, 215, 0, 0.5);
-            background: rgba(40, 40, 40, 0.6);
-        }
-
-        .input-field select:focus {
             border-color: #ffd700;
-            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.1);
-            outline: none;
         }
 
         .input-field select option {
             background: #2d2d2d;
-            color: #ffffff;
         }
 
-        /* Action Buttons */
-        .action-group {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .btn-keluar {
-            flex: 1;
-            padding: 14px;
+        .btn-pilih {
+            grid-column: span 3;
+            padding: 12px;
             border: none;
-            border-radius: 14px;
-            font-weight: 700;
+            border-radius: 12px;
+            font-weight: 600;
             font-size: 1rem;
             cursor: pointer;
-            transition: all 0.2s;
-            height: 52px;
+            background: rgba(255, 215, 0, 0.7);
+            backdrop-filter: blur(8px);
+            color: #1a1a1a;
+            border: 1px solid #ffd700;
+        }
+
+        .btn-pilih:hover {
+            background: rgba(255, 215, 0, 0.9);
+        }
+
+        /* Staff Info Card Simple */
+        .staff-info-card {
+            background: rgba(30, 30, 30, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            border: 2px solid #ffd700;
+        }
+
+        .staff-info-card.show {
+            display: flex;
+        }
+
+        .staff-info-details {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .staff-info-item {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: rgba(220, 38, 38, 0.7);
-            backdrop-filter: blur(8px);
-            color: white;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(248, 113, 113, 0.5);
+            gap: 6px;
         }
 
-        .btn-keluar:hover:not(:disabled) {
-            background: rgba(185, 28, 28, 0.8);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        .staff-info-label {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
         }
 
-        .btn-keluar:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-            background: rgba(100, 100, 100, 0.3);
-            border-color: rgba(255, 255, 255, 0.1);
-            box-shadow: none;
+        .staff-info-value {
+            color: #ffd700;
+            font-size: 0.95rem;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px 10px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
         }
 
-        .btn-masuk {
-            flex: 1;
-            padding: 14px;
+        .staff-info-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-keluar-info, .btn-masuk-info {
+            padding: 8px 20px;
             border: none;
-            border-radius: 14px;
-            font-weight: 700;
-            font-size: 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
             cursor: pointer;
-            transition: all 0.2s;
-            height: 52px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: rgba(22, 163, 74, 0.7);
-            backdrop-filter: blur(8px);
+            border: 1px solid;
+        }
+
+        .btn-keluar-info {
+            background: rgba(220, 38, 38, 0.8);
             color: white;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(134, 239, 172, 0.5);
+            border-color: #f87171;
         }
 
-        .btn-masuk:hover:not(:disabled) {
-            background: rgba(21, 128, 61, 0.8);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        .btn-masuk-info {
+            background: rgba(22, 163, 74, 0.8);
+            color: white;
+            border-color: #86efac;
         }
 
-        .btn-masuk:disabled {
+        .btn-keluar-info:disabled, .btn-masuk-info:disabled {
             opacity: 0.4;
             cursor: not-allowed;
-            background: rgba(100, 100, 100, 0.3);
-            border-color: rgba(255, 255, 255, 0.1);
-            box-shadow: none;
         }
 
-        /* Timer Section - Transparan */
+        /* Timer Section Simple */
         .timer-section {
             background: rgba(20, 20, 20, 0.3);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border-radius: 24px;
-            padding: 24px 32px;
+            padding: 20px 24px;
             margin-bottom: 24px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-            border: 1px solid rgba(255, 215, 0, 0.25);
+            border: 2px solid #ffd700;
         }
 
         .timer-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 16px;
-            text-align: center;
+            margin-bottom: 16px;
         }
 
         .timer-header h2 {
             color: #ffd700;
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
         }
 
         .counter-group {
             display: flex;
-            gap: 20px;
-            justify-content: center;
+            gap: 12px;
         }
 
         .counter-item {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 4px;
             background: rgba(30, 30, 30, 0.4);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            padding: 8px 16px;
-            border-radius: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
         }
 
         .counter-label {
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.8rem;
         }
 
         .counter-value {
-            font-weight: 700;
-            padding: 2px 10px;
-            border-radius: 30px;
-            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: white;
         }
 
         .counter-value.cs {
-            background: rgba(37, 99, 235, 0.6);
-            color: white;
-            border: 1px solid rgba(96, 165, 250, 0.5);
+            background: rgba(37, 99, 235, 0.7);
         }
-
         .counter-value.kasir {
-            background: rgba(22, 163, 74, 0.6);
-            color: white;
-            border: 1px solid rgba(134, 239, 172, 0.5);
+            background: rgba(22, 163, 74, 0.7);
         }
 
         .timer-list {
             background: rgba(0, 0, 0, 0.15);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-radius: 18px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            max-height: 220px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            max-height: 200px;
             overflow-y: auto;
         }
 
@@ -688,8 +490,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
         }
 
         .timer-item:last-child {
@@ -699,267 +501,186 @@
         .timer-info {
             display: flex;
             align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .timer-name {
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .timer-jabatan {
-            padding: 4px 12px;
-            border-radius: 30px;
-            font-size: 0.8rem;
+            color: white;
             font-weight: 600;
-            backdrop-filter: blur(4px);
-        }
-
-        .timer-jabatan.cs {
-            background: rgba(37, 99, 235, 0.6);
-            color: white;
-            border: 1px solid rgba(96, 165, 250, 0.5);
-        }
-
-        .timer-jabatan.kasir {
-            background: rgba(22, 163, 74, 0.6);
-            color: white;
-            border: 1px solid rgba(134, 239, 172, 0.5);
-        }
-
-        .timer-jabatan.kapten {
-            background: rgba(124, 58, 237, 0.6);
-            color: white;
-            border: 1px solid rgba(196, 181, 253, 0.5);
-        }
-
-        .timer-end {
-            color: rgba(255, 255, 255, 0.7);
             font-size: 0.9rem;
         }
 
+        .timer-jabatan {
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .timer-jabatan.cs { background: rgba(37, 99, 235, 0.7); color: white; }
+        .timer-jabatan.kasir { background: rgba(22, 163, 74, 0.7); color: white; }
+        .timer-jabatan.kapten { background: rgba(124, 58, 237, 0.7); color: white; }
+
         .timer-count {
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1rem;
             color: #ffd700;
         }
 
-        .timer-count.warning {
-            color: #f97316;
-        }
-
         .timer-count.overdue {
-            color: #dc2626;
-            font-weight: 800;
-        }
-
-        .overdue-label {
-            background: rgba(220, 38, 38, 0.7);
-            backdrop-filter: blur(4px);
-            color: white;
-            padding: 2px 8px;
-            border-radius: 30px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            margin-left: 8px;
-            border: 1px solid rgba(248, 113, 113, 0.5);
+            color: #ff6b6b;
         }
 
         .empty-timer {
-            padding: 40px;
+            padding: 30px;
             text-align: center;
-            color: rgba(255, 255, 255, 0.6);
-            font-weight: 500;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
         }
 
-        /* Table Section - Transparan */
+        /* Table Section Simple */
         .table-section {
             background: rgba(20, 20, 20, 0.3);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border-radius: 24px;
-            padding: 24px 32px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-            border: 1px solid rgba(255, 215, 0, 0.25);
+            padding: 20px 24px;
+            border: 2px solid #ffd700;
         }
 
         .table-header {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-            gap: 16px;
+            gap: 12px;
+            margin-bottom: 16px;
         }
 
         .table-header h2 {
             color: #ffd700;
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             font-weight: 600;
-            text-align: center;
-            margin-bottom: 8px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
 
         .filter-group {
             display: flex;
-            gap: 12px;
+            gap: 8px;
             flex-wrap: wrap;
             justify-content: center;
         }
 
         .filter-group input, .filter-group select {
-            padding: 10px 16px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 40px;
-            font-size: 0.9rem;
+            padding: 8px 14px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 30px;
+            font-size: 0.85rem;
             background: rgba(30, 30, 30, 0.4);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
             color: white;
-            min-width: 140px;
-            text-align: center;
-        }
-
-        .filter-group input:focus, .filter-group select:focus {
-            border-color: #ffd700;
-            outline: none;
+            min-width: 120px;
         }
 
         .btn-reset {
+            padding: 8px 18px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 30px;
             background: rgba(30, 30, 30, 0.4);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 10px 22px;
-            border-radius: 40px;
-            font-weight: 600;
             color: #ffd700;
             cursor: pointer;
-            transition: all 0.2s;
-            text-align: center;
-        }
-
-        .btn-reset:hover {
-            background: rgba(40, 40, 40, 0.5);
-            border-color: rgba(255, 215, 0, 0.5);
+            font-size: 0.85rem;
         }
 
         .table-wrapper {
             overflow-x: auto;
-            border-radius: 18px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 1200px;
-            text-align: center;
+            min-width: 1000px;
+            font-size: 0.85rem;
         }
 
         th {
             background: rgba(30, 30, 30, 0.5);
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            padding: 16px;
-            text-align: center;
-            font-weight: 600;
+            padding: 12px;
             color: #ffd700;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.9rem;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
         }
 
         td {
-            padding: 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-            text-align: center;
-        }
-
-        tr:hover {
-            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: white;
         }
 
         .badge-tipe {
-            padding: 4px 14px;
+            padding: 2px 10px;
             border-radius: 30px;
+            font-size: 0.75rem;
             font-weight: 600;
-            font-size: 0.8rem;
-            display: inline-block;
-            backdrop-filter: blur(4px);
         }
 
         .badge-keluar {
-            background: rgba(220, 38, 38, 0.6);
+            background: rgba(220, 38, 38, 0.7);
             color: white;
-            border: 1px solid rgba(248, 113, 113, 0.5);
         }
-
         .badge-masuk {
-            background: rgba(22, 163, 74, 0.6);
+            background: rgba(22, 163, 74, 0.7);
             color: white;
-            border: 1px solid rgba(134, 239, 172, 0.5);
         }
 
         .badge-status {
-            padding: 4px 14px;
+            padding: 2px 10px;
             border-radius: 30px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 600;
-            backdrop-filter: blur(4px);
         }
 
         .badge-normal {
-            background: rgba(22, 163, 74, 0.6);
+            background: rgba(22, 163, 74, 0.7);
             color: white;
-            border: 1px solid rgba(134, 239, 172, 0.5);
         }
-
         .badge-lewat {
-            background: rgba(220, 38, 38, 0.6);
+            background: rgba(220, 38, 38, 0.7);
             color: white;
-            border: 1px solid rgba(248, 113, 113, 0.5);
-        }
-
-        .text-danger {
-            color: #ff8a8a;
-            font-weight: 700;
         }
 
         .alert {
-            padding: 16px 22px;
-            border-radius: 14px;
-            margin-bottom: 20px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
             font-weight: 500;
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
             text-align: center;
         }
 
-        .alert-success {
-            background: rgba(22, 163, 74, 0.6);
+        .alert-warning {
+            background: rgba(220, 38, 38, 0.7);
             color: white;
-            border-left: 5px solid rgba(134, 239, 172, 0.8);
+            border: 1px solid #ff6b6b;
         }
 
-        .alert-warning {
-            background: rgba(220, 38, 38, 0.6);
+        .alert-success {
+            background: rgba(22, 163, 74, 0.7);
             color: white;
-            border-left: 5px solid rgba(248, 113, 113, 0.8);
+            border: 1px solid #86efac;
         }
 
         .alert-info {
-            background: rgba(37, 99, 235, 0.6);
+            background: rgba(37, 99, 235, 0.7);
             color: white;
-            border-left: 5px solid rgba(96, 165, 250, 0.8);
+            border: 1px solid #60a5fa;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- HEADER dengan Logo LAPAK99 yang Jelas -->
+        <!-- HEADER SIMPLE -->
         <div class="header">
             <div class="header-top">
                 <div class="logo-wrapper">
@@ -975,30 +696,18 @@
                 </div>
             </div>
 
-            <!-- Info Cards -->
-            <div class="info-cards">
-                <div class="info-card cs">
-                    <div class="info-icon cs">CS</div>
-                    <div class="info-content">
-                        <h4>CS</h4>
-                        <p>Maksimal 1 orang <small>keluar bersamaan</small></p>
-                    </div>
-                </div>
-                <div class="info-card kasir">
-                    <div class="info-icon kasir">💰</div>
-                    <div class="info-content">
-                        <h4>KASIR</h4>
-                        <p>Maksimal 2 orang <small>keluar bersamaan</small></p>
-                    </div>
-                </div>
+            <!-- ALERT BATASAN (HANYA MUNCUL JIKA DILANGGAR) -->
+            <div id="alertBatasan" class="alert-batasan">
+                <span class="icon">⚠️</span>
+                <span class="text" id="alertBatasanText"></span>
             </div>
 
-            <!-- Stats -->
+            <!-- STATS SIMPLE -->
             <div class="stats-grid">
                 <div class="stat-box">
                     <div class="stat-icon blue">📋</div>
                     <div class="stat-content">
-                        <h5>SISA KUOTA</h5>
+                        <h5>SISA IZIN KELUAR</h5>
                         <div class="number" id="sisaKuota">4</div>
                     </div>
                 </div>
@@ -1026,55 +735,74 @@
             </div>
         </div>
 
-        <!-- RUNNING TEXT UNTUK STAFF TELAT -->
-        <div class="telat-container" id="telatContainer">
+        <!-- STAFF TELAT (HANYA MUNCUL JIKA ADA) -->
+        <div class="telat-container" id="telatContainer" style="display: none;">
             <div class="telat-title">⏰ Staff Telat Kutip Sampah</div>
-            <div id="telatGrid" class="telat-grid">
-                <!-- Akan diisi JavaScript -->
-            </div>
+            <div id="telatGrid" class="telat-grid"></div>
         </div>
 
-        <!-- FORM SECTION -->
+        <!-- FORM SECTION SIMPLE -->
         <div class="form-section">
             <div class="section-header">
-                <h2>➕ Form Izin Keluar/Masuk</h2>
-                <span class="badge" id="kuotaDisplay">Sisa Kuota: 4</span>
+                <h2>➕ Pilih Staff</h2>
+                <span class="badge" id="kuotaDisplay">Sisa: 4</span>
             </div>
             <div id="alertContainer"></div>
+            
+            <!-- Form Pilih Staff -->
             <div class="form-grid">
                 <div class="input-field">
-                    <label>👤 Nama Karyawan</label>
-                    <select id="namaSelect" onchange="cekStatusKaryawan()">
-                        <option value="">-- Pilih Nama --</option>
+                    <label>Nama</label>
+                    <select id="namaSelect">
+                        <option value="">-- Pilih --</option>
                     </select>
                 </div>
                 <div class="input-field">
-                    <label>💼 Jabatan</label>
-                    <select id="jabatanSelect" onchange="cekStatusKaryawan()">
-                        <option value="">-- Pilih Jabatan --</option>
+                    <label>Jabatan</label>
+                    <select id="jabatanSelect">
+                        <option value="">-- Pilih --</option>
                         <option value="CS">CS</option>
                         <option value="KAPTEN">KAPTEN</option>
                         <option value="KASIR">KASIR</option>
                     </select>
                 </div>
                 <div class="input-field">
-                    <label>🔧 Jobdesk</label>
-                    <select id="jobdeskSelect" onchange="cekStatusKaryawan()">
-                        <option value="">-- Pilih Jobdesk --</option>
+                    <label>Jobdesk</label>
+                    <select id="jobdeskSelect">
+                        <option value="">-- Pilih --</option>
                     </select>
                 </div>
-                <div class="action-group">
-                    <button class="btn-keluar" id="btnKeluar" onclick="prosesKeluar()">🚪 KELUAR</button>
-                    <button class="btn-masuk" id="btnMasuk" onclick="prosesMasuk()">🚪 MASUK</button>
+                <button class="btn-pilih" id="btnPilih" onclick="pilihStaff()">✓ PILIH</button>
+            </div>
+
+            <!-- Staff Info Card -->
+            <div id="staffInfoCard" class="staff-info-card">
+                <div class="staff-info-details">
+                    <div class="staff-info-item">
+                        <span class="staff-info-label">Nama:</span>
+                        <span class="staff-info-value" id="infoNama">-</span>
+                    </div>
+                    <div class="staff-info-item">
+                        <span class="staff-info-label">Jabatan:</span>
+                        <span class="staff-info-value" id="infoJabatan">-</span>
+                    </div>
+                    <div class="staff-info-item">
+                        <span class="staff-info-label">Jobdesk:</span>
+                        <span class="staff-info-value" id="infoJobdesk">-</span>
+                    </div>
+                </div>
+                <div class="staff-info-actions">
+                    <button class="btn-keluar-info" id="btnKeluarInfo" onclick="prosesKeluar()">KELUAR</button>
+                    <button class="btn-masuk-info" id="btnMasukInfo" onclick="prosesMasuk()">MASUK</button>
                 </div>
             </div>
         </div>
 
-        <!-- TIMER SECTION -->
+        <!-- TIMER SECTION SIMPLE -->
         <div class="timer-section">
             <div class="timer-header">
                 <h2>⏱️ Timer Aktif</h2>
-                <div class="counter-group">
+                <div class="counter-group" style="display: none;"> <!-- Counter disembunyikan -->
                     <div class="counter-item">
                         <span class="counter-label">CS</span>
                         <span class="counter-value cs" id="csCount">0/1</span>
@@ -1090,23 +818,23 @@
             </div>
         </div>
 
-        <!-- TABLE SECTION -->
+        <!-- TABLE SECTION SIMPLE -->
         <div class="table-section">
             <div class="table-header">
-                <h2>📋 Riwayat Izin Hari Ini</h2>
+                <h2>📋 Riwayat Izin</h2>
                 <div class="filter-group">
                     <input type="text" id="searchInput" placeholder="Cari nama...">
                     <select id="filterTipe">
-                        <option value="">Semua Tipe</option>
-                        <option value="keluar">KELUAR</option>
-                        <option value="masuk">MASUK</option>
+                        <option value="">Semua</option>
+                        <option value="keluar">Keluar</option>
+                        <option value="masuk">Masuk</option>
                     </select>
                     <select id="filterStatus">
-                        <option value="">Semua Status</option>
+                        <option value="">Semua</option>
                         <option value="normal">Normal</option>
                         <option value="lewat">Lewat</option>
                     </select>
-                    <button class="btn-reset" onclick="resetFilter()">Reset Filter</button>
+                    <button class="btn-reset" onclick="resetFilter()">Reset</button>
                 </div>
             </div>
             <div class="table-wrapper">
@@ -1118,8 +846,8 @@
                             <th>Tipe</th>
                             <th>Jabatan</th>
                             <th>Jobdesk</th>
-                            <th>Waktu Mulai</th>
-                            <th>Waktu Selesai</th>
+                            <th>Mulai</th>
+                            <th>Selesai</th>
                             <th>Durasi</th>
                             <th>Status</th>
                         </tr>
@@ -1158,6 +886,7 @@
 
         let izinData = JSON.parse(localStorage.getItem('izinData')) || [];
         let activeTimers = [];
+        let selectedStaff = { nama: '', jabatan: '', jobdesk: '' };
 
         // ========== INIT ==========
         function init() {
@@ -1166,16 +895,21 @@
             updateDashboard();
             renderTable();
             renderTelatGrid();
+            checkBatasan();
             startTimer();
             
             document.getElementById('searchInput').addEventListener('keyup', renderTable);
             document.getElementById('filterTipe').addEventListener('change', renderTable);
             document.getElementById('filterStatus').addEventListener('change', renderTable);
+            
+            document.getElementById('namaSelect').addEventListener('change', resetStaffInfo);
+            document.getElementById('jabatanSelect').addEventListener('change', resetStaffInfo);
+            document.getElementById('jobdeskSelect').addEventListener('change', resetStaffInfo);
         }
 
         function populateNama() {
             const select = document.getElementById('namaSelect');
-            select.innerHTML = '<option value="">-- Pilih Nama --</option>';
+            select.innerHTML = '<option value="">-- Pilih --</option>';
             KARYAWAN.sort().forEach(nama => {
                 select.innerHTML += `<option value="${nama}">${nama}</option>`;
             });
@@ -1183,47 +917,70 @@
 
         function populateJobdesk() {
             const select = document.getElementById('jobdeskSelect');
-            select.innerHTML = '<option value="">-- Pilih Jobdesk --</option>';
+            select.innerHTML = '<option value="">-- Pilih --</option>';
             JOBDESK_LIST.forEach(jobdesk => {
                 select.innerHTML += `<option value="${jobdesk}">${jobdesk}</option>`;
             });
         }
 
-        function cekStatusKaryawan() {
+        function resetStaffInfo() {
+            document.getElementById('staffInfoCard').classList.remove('show');
+            selectedStaff = { nama: '', jabatan: '', jobdesk: '' };
+        }
+
+        function pilihStaff() {
             const nama = document.getElementById('namaSelect').value;
             const jabatan = document.getElementById('jabatanSelect').value;
             const jobdesk = document.getElementById('jobdeskSelect').value;
-            
-            const btnKeluar = document.getElementById('btnKeluar');
-            const btnMasuk = document.getElementById('btnMasuk');
-            
+
             if (!nama || !jabatan || !jobdesk) {
-                btnKeluar.disabled = true;
-                btnMasuk.disabled = true;
+                showAlert('Pilih Nama, Jabatan, dan Jobdesk!', 'warning');
                 return;
             }
 
+            selectedStaff = { nama, jabatan, jobdesk };
+            
+            document.getElementById('infoNama').textContent = nama;
+            document.getElementById('infoJabatan').textContent = jabatan;
+            document.getElementById('infoJobdesk').textContent = jobdesk;
+            
             const today = new Date().toDateString();
             const sudahMasuk = izinData.some(i => i.nama === nama && i.tipe === 'masuk' && new Date(i.waktuMulai).toDateString() === today);
             const sedangKeluar = activeTimers.some(t => t.nama === nama);
-            const kuotaTerpakai = izinData.filter(i => i.nama === nama && i.tipe === 'keluar' && new Date(i.waktuMulai).toDateString() === today).length;
-
+            
+            const btnKeluar = document.getElementById('btnKeluarInfo');
+            const btnMasuk = document.getElementById('btnMasukInfo');
+            
             if (sudahMasuk) {
                 btnKeluar.disabled = true;
                 btnMasuk.disabled = false;
-                showAlert(`ℹ️ ${nama} sudah MASUK hari ini. Silakan klik MASUK jika ingin masuk kembali.`, 'info');
             } else if (sedangKeluar) {
                 btnKeluar.disabled = true;
                 btnMasuk.disabled = false;
             } else {
-                if (kuotaTerpakai >= 4) {
-                    btnKeluar.disabled = true;
-                    btnMasuk.disabled = true;
-                    showAlert(`⚠️ Kuota ${nama} sudah habis (4x)!`, 'warning');
-                } else {
-                    btnKeluar.disabled = false;
-                    btnMasuk.disabled = true;
-                }
+                const kuotaTerpakai = izinData.filter(i => i.nama === nama && i.tipe === 'keluar' && new Date(i.waktuMulai).toDateString() === today).length;
+                btnKeluar.disabled = kuotaTerpakai >= 4;
+                btnMasuk.disabled = true;
+            }
+            
+            document.getElementById('staffInfoCard').classList.add('show');
+        }
+
+        function checkBatasan() {
+            const csKeluar = activeTimers.filter(t => t.jabatan === 'CS').length;
+            const kasirKeluar = activeTimers.filter(t => t.jabatan === 'KASIR').length;
+            
+            const alertBatasan = document.getElementById('alertBatasan');
+            const alertText = document.getElementById('alertBatasanText');
+            
+            if (csKeluar > 1) {
+                alertText.textContent = '⚠️ PERINGATAN: CS hanya boleh 1 orang keluar!';
+                alertBatasan.classList.add('show');
+            } else if (kasirKeluar > 2) {
+                alertText.textContent = '⚠️ PERINGATAN: KASIR hanya boleh 2 orang keluar!';
+                alertBatasan.classList.add('show');
+            } else {
+                alertBatasan.classList.remove('show');
             }
         }
 
@@ -1232,23 +989,18 @@
             const kasirKeluar = activeTimers.filter(t => t.jabatan === 'KASIR').length;
 
             if (jabatan === 'CS' && csKeluar >= 1) {
-                return { boleh: false, pesan: '❌ CS hanya boleh 1 orang keluar dalam satu waktu!' };
+                return { boleh: false, pesan: 'CS hanya boleh 1 orang keluar!' };
             }
             if (jabatan === 'KASIR' && kasirKeluar >= 2) {
-                return { boleh: false, pesan: '❌ KASIR hanya boleh 2 orang keluar dalam satu waktu!' };
+                return { boleh: false, pesan: 'KASIR hanya boleh 2 orang keluar!' };
             }
             return { boleh: true };
         }
 
         function prosesKeluar() {
-            const nama = document.getElementById('namaSelect').value;
-            const jabatan = document.getElementById('jabatanSelect').value;
-            const jobdesk = document.getElementById('jobdeskSelect').value;
+            const { nama, jabatan, jobdesk } = selectedStaff;
 
-            if (!nama || !jabatan || !jobdesk) {
-                showAlert('❌ Pilih Nama, Jabatan, dan Jobdesk terlebih dahulu!', 'warning');
-                return;
-            }
+            if (!nama || !jabatan || !jobdesk) return;
 
             const aturan = cekAturanKhusus(jabatan);
             if (!aturan.boleh) {
@@ -1257,11 +1009,10 @@
             }
 
             const today = new Date().toDateString();
-            const izinHariIni = izinData.filter(i => i.nama === nama && new Date(i.waktuMulai).toDateString() === today);
-            const keluarHariIni = izinHariIni.filter(i => i.tipe === 'keluar').length;
+            const keluarHariIni = izinData.filter(i => i.nama === nama && i.tipe === 'keluar' && new Date(i.waktuMulai).toDateString() === today).length;
 
             if (keluarHariIni >= 4) {
-                showAlert(`❌ Kuota keluar ${nama} hari ini sudah habis (maksimal 4x)!`, 'warning');
+                showAlert(`Kuota ${nama} habis!`, 'warning');
                 return;
             }
 
@@ -1289,28 +1040,21 @@
             
             localStorage.setItem('izinData', JSON.stringify(izinData));
 
-            document.getElementById('namaSelect').value = '';
-            document.getElementById('jabatanSelect').value = '';
-            document.getElementById('jobdeskSelect').value = '';
-            document.getElementById('btnKeluar').disabled = true;
-            document.getElementById('btnMasuk').disabled = true;
+            document.getElementById('btnKeluarInfo').disabled = true;
+            document.getElementById('btnMasukInfo').disabled = false;
 
             updateDashboard();
             renderTable();
             renderTimerList();
             renderTelatGrid();
-            showAlert(`✅ ${nama} KELUAR. Harap kembali sebelum ${targetKembali.toLocaleTimeString()}`, 'success');
+            checkBatasan();
+            showAlert(`${nama} KELUAR`, 'success');
         }
 
         function prosesMasuk() {
-            const nama = document.getElementById('namaSelect').value;
-            const jabatan = document.getElementById('jabatanSelect').value;
-            const jobdesk = document.getElementById('jobdeskSelect').value;
+            const { nama, jabatan, jobdesk } = selectedStaff;
 
-            if (!nama || !jabatan || !jobdesk) {
-                showAlert('❌ Pilih Nama, Jabatan, dan Jobdesk terlebih dahulu!', 'warning');
-                return;
-            }
+            if (!nama || !jabatan || !jobdesk) return;
 
             const today = new Date().toDateString();
             
@@ -1319,23 +1063,20 @@
                 .sort((a, b) => new Date(b.waktuMulai) - new Date(a.waktuMulai))[0];
 
             if (!izinKeluar) {
-                showAlert(`❌ ${nama} tidak memiliki izin keluar yang aktif!`, 'warning');
+                showAlert(`${nama} belum keluar!`, 'warning');
                 return;
             }
 
             const now = new Date();
             const waktuMulai = new Date(izinKeluar.waktuMulai);
-            const durasiMs = now - waktuMulai;
-            const durasiMenit = Math.round(durasiMs / 60000 * 10) / 10;
+            const durasiMenit = Math.round((now - waktuMulai) / 60000 * 10) / 10;
             const status = durasiMenit > 15 ? 'lewat' : 'normal';
 
             izinData = izinData.filter(i => i.id !== izinKeluar.id);
             
             const izinMasuk = {
                 id: Date.now(),
-                nama: izinKeluar.nama,
-                jabatan: izinKeluar.jabatan,
-                jobdesk: izinKeluar.jobdesk,
+                nama, jabatan, jobdesk,
                 tipe: 'masuk',
                 waktuMulai: izinKeluar.waktuMulai,
                 waktuSelesai: now.toISOString(),
@@ -1347,40 +1088,37 @@
             activeTimers = activeTimers.filter(t => t.id !== izinKeluar.id);
             localStorage.setItem('izinData', JSON.stringify(izinData));
 
-            document.getElementById('namaSelect').value = '';
-            document.getElementById('jabatanSelect').value = '';
-            document.getElementById('jobdeskSelect').value = '';
-            document.getElementById('btnKeluar').disabled = true;
-            document.getElementById('btnMasuk').disabled = true;
+            document.getElementById('btnKeluarInfo').disabled = true;
+            document.getElementById('btnMasukInfo').disabled = true;
 
             updateDashboard();
             renderTable();
             renderTimerList();
             renderTelatGrid();
+            checkBatasan();
             
             if (status === 'lewat') {
-                const terlambat = (durasiMenit - 15).toFixed(1);
-                showAlert(`⚠️ ${nama} MASUK dengan KETERLAMBATAN ${terlambat} menit!`, 'warning');
+                showAlert(`${nama} MASUK TERLAMBAT ${(durasiMenit-15).toFixed(1)} menit!`, 'warning');
             } else {
-                showAlert(`✅ ${nama} MASUK tepat waktu. Durasi: ${durasiMenit} menit`, 'success');
+                showAlert(`${nama} MASUK tepat waktu`, 'success');
             }
         }
 
         function renderTelatGrid() {
-            const container = document.getElementById('telatGrid');
+            const container = document.getElementById('telatContainer');
+            const grid = document.getElementById('telatGrid');
             const staffTelat = izinData.filter(i => i.tipe === 'masuk' && i.status === 'lewat');
             
             if (staffTelat.length === 0) {
-                container.innerHTML = '<div class="marquee-empty" style="grid-column:1/-1;">✨ Tidak ada staff yang telat</div>';
+                container.style.display = 'none';
                 return;
             }
 
-            container.innerHTML = staffTelat.map(item => `
+            container.style.display = 'block';
+            grid.innerHTML = staffTelat.map(item => `
                 <div class="telat-item">
-                    <span class="warning-icon">⚠️</span>
                     <span class="name">${item.nama}</span>
-                    <span class="text">TELAT KUTIP SAMPAH</span>
-                    <span class="warning-icon">⚠️</span>
+                    <span class="text">TELAT</span>
                 </div>
             `).join('');
         }
@@ -1391,23 +1129,18 @@
                 activeTimers = activeTimers.map(t => {
                     const target = new Date(t.targetKembali);
                     const selisihMs = target - now;
-                    const selisihDetik = Math.floor(selisihMs / 1000);
-                    return { ...t, sisa: selisihDetik };
+                    return { ...t, sisa: Math.floor(selisihMs / 1000) };
                 });
                 renderTimerList();
                 renderTable();
                 updateDashboard();
+                checkBatasan();
             }, 1000);
         }
 
         function renderTimerList() {
             const container = document.getElementById('timerList');
-            const csKeluar = activeTimers.filter(t => t.jabatan === 'CS').length;
-            const kasirKeluar = activeTimers.filter(t => t.jabatan === 'KASIR').length;
             
-            document.getElementById('csCount').textContent = `${csKeluar}/1`;
-            document.getElementById('kasirCount').textContent = `${kasirKeluar}/2`;
-
             if (activeTimers.length === 0) {
                 container.innerHTML = '<div class="empty-timer">✨ Tidak ada timer aktif</div>';
                 return;
@@ -1417,22 +1150,9 @@
                 const absSisa = Math.abs(t.sisa);
                 const menit = Math.floor(absSisa / 60);
                 const detik = absSisa % 60;
-                
-                let timeStr, statusClass, overdueLabel = '';
-                if (t.sisa > 0) {
-                    timeStr = `${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
-                    statusClass = '';
-                } else if (t.sisa === 0) {
-                    timeStr = '00:00';
-                    statusClass = 'warning';
-                } else {
-                    timeStr = `-${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
-                    statusClass = 'overdue';
-                    const terlambatMenit = Math.floor(Math.abs(t.sisa) / 60);
-                    if (terlambatMenit > 0) {
-                        overdueLabel = `<span class="overdue-label">TERLAMBAT ${terlambatMenit} menit</span>`;
-                    }
-                }
+                const timeStr = t.sisa > 0 ? 
+                    `${menit}:${detik.toString().padStart(2,'0')}` : 
+                    `-${menit}:${detik.toString().padStart(2,'0')}`;
                 
                 let jabatanClass = 'kapten';
                 if (t.jabatan === 'CS') jabatanClass = 'cs';
@@ -1443,10 +1163,8 @@
                         <div class="timer-info">
                             <span class="timer-name">${t.nama}</span>
                             <span class="timer-jabatan ${jabatanClass}">${t.jabatan}</span>
-                            <span class="timer-end">⏰ Kembali: ${new Date(t.targetKembali).toLocaleTimeString()}</span>
-                            ${overdueLabel}
                         </div>
-                        <span class="timer-count ${statusClass}">${timeStr}</span>
+                        <span class="timer-count ${t.sisa < 0 ? 'overdue' : ''}">${timeStr}</span>
                     </div>
                 `;
             }).join('');
@@ -1464,7 +1182,7 @@
             document.getElementById('sedangIzin').textContent = sedangIzin;
             document.getElementById('totalLewat').textContent = totalLewat;
             document.getElementById('totalHariIni').textContent = todayData.length;
-            document.getElementById('kuotaDisplay').textContent = `Sisa Kuota: ${sisaKuota}`;
+            document.getElementById('kuotaDisplay').textContent = `Sisa: ${sisaKuota}`;
         }
 
         function renderTable() {
@@ -1481,15 +1199,13 @@
             if (filterStatus) data = data.filter(i => i.status === filterStatus);
 
             if (data.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:40px;">📭 Belum ada izin hari ini</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="9" style="padding:30px;text-align:center;">Belum ada izin</td></tr>';
                 return;
             }
 
             tbody.innerHTML = data.map((item, idx) => {
-                const isTerlambat = item.status === 'lewat' && item.durasi > 15;
-                const durasiDisplay = item.durasi > 0 ? `${item.durasi} menit${isTerlambat ? ' ⚠️' : ''}` : '-';
-                const tipeDisplay = item.tipe === 'keluar' ? 'KELUAR' : 'MASUK';
                 const tipeClass = item.tipe === 'keluar' ? 'badge-keluar' : 'badge-masuk';
+                const statusClass = item.status === 'normal' ? 'badge-normal' : 'badge-lewat';
 
                 let waktuSelesaiDisplay = '-';
                 if (item.tipe === 'keluar' && item.waktuSelesai === null) {
@@ -1498,29 +1214,23 @@
                         const absSisa = Math.abs(timer.sisa);
                         const menit = Math.floor(absSisa / 60);
                         const detik = absSisa % 60;
-                        if (timer.sisa > 0) {
-                            waktuSelesaiDisplay = `${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
-                        } else if (timer.sisa === 0) {
-                            waktuSelesaiDisplay = '00:00';
-                        } else {
-                            waktuSelesaiDisplay = `-${menit.toString().padStart(2,'0')}:${detik.toString().padStart(2,'0')}`;
-                        }
+                        waktuSelesaiDisplay = `${menit}:${detik.toString().padStart(2,'0')}`;
                     }
                 } else if (item.waktuSelesai) {
-                    waktuSelesaiDisplay = new Date(item.waktuSelesai).toLocaleString('id-ID');
+                    waktuSelesaiDisplay = new Date(item.waktuSelesai).toLocaleTimeString('id-ID');
                 }
 
                 return `
                     <tr>
                         <td>${idx+1}</td>
                         <td>${item.nama}</td>
-                        <td><span class="badge-tipe ${tipeClass}">${tipeDisplay}</span></td>
+                        <td><span class="badge-tipe ${tipeClass}">${item.tipe}</span></td>
                         <td>${item.jabatan}</td>
                         <td>${item.jobdesk}</td>
-                        <td>${new Date(item.waktuMulai).toLocaleString('id-ID')}</td>
+                        <td>${new Date(item.waktuMulai).toLocaleTimeString('id-ID')}</td>
                         <td>${waktuSelesaiDisplay}</td>
-                        <td class="${item.durasi > 15 ? 'text-danger' : ''}">${durasiDisplay}</td>
-                        <td><span class="badge-status ${item.status === 'normal' ? 'badge-normal' : 'badge-lewat'}">${item.status === 'normal' ? '✓ NORMAL' : '⚠️ LEWAT'}</span></td>
+                        <td>${item.durasi > 0 ? item.durasi + ' menit' : '-'}</td>
+                        <td><span class="badge-status ${statusClass}">${item.status}</span></td>
                     </tr>
                 `;
             }).join('');
